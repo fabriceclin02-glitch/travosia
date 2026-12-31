@@ -652,6 +652,8 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
         <button class="btn btn-ghost" type="button" id="qAdd" style="width:100%;margin:6px 0 12px">➕ Ajouter cette ligne au devis</button>
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pièce</th><th>Produit</th><th>Surface</th><th>Qté</th><th>Total ligne</th><th></th></tr></thead><tbody id="qLines"><tr><td colspan="6">Aucune ligne pour le moment — ajoutez un produit pour commencer le devis.</td></tr></tbody></table></div>
         <label style="margin-top:12px">Main d'œuvre (optionnel, en €)<input id="qMo" type="number" min="0" step="1" placeholder="0"></label>
+        <label style="margin-top:12px">Budget max du client (€, optionnel)<input id="qBudget" type="number" min="0" step="10" placeholder="Ex. : 2 000"></label>
+        <p class="mini" id="qBudgetMsg" role="status"></p>
         <p style="font-size:1.15rem;margin:10px 0">Total du devis : <strong id="qTotal">0 €</strong></p>
         <button class="btn btn-neon" type="button" id="qCreate" style="width:100%">Créer le devis et l'envoyer au dashboard</button>
         <p class="mini" id="qMsg" role="status" style="margin-top:10px"></p>
@@ -743,6 +745,12 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
       <div class="dash-card" style="margin-top:18px">
         <h3>📬 Devis à relancer</h3>
         <div id="relanceList"><p class="mini">Aucun devis à relancer pour le moment.</p></div>
+      </div>
+      <div class="card"><h3>🏬 Magasins les plus proches du chantier</h3>
+        <p class="mini">Zone du chantier (ville ou code postal du projet) :</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="storeZone" placeholder="Ex. : Flize, 08160" style="flex:1;min-width:180px"><button class="btn btn-ghost" type="button" id="storeGo">Rechercher</button></div>
+        <div id="storeList" style="margin-top:10px"></div>
+        <p class="mini">Repères indicatifs : enseignes autour de la zone et leurs points forts habituels. Prix et stock du jour à vérifier en magasin ; pour les revêtements, comparez avec les prix Clipia Stick du devis.</p>
       </div>
       <div class="dash-card" style="margin-top:18px">
         <h3>🛒 Suivi des achats du chantier</h3>
@@ -968,6 +976,7 @@ var CA_MOIS=[['Sep',0],['Oct',0],['Nov',0],['Déc',0]];
 function eur(n){ return n.toLocaleString('fr-FR')+' €'; }
 
 function renderDash(){
+  var sz = document.getElementById('storeZone'); if(sz && !sz.value && typeof PROJETS!=='undefined' && PROJETS.length) sz.value = PROJETS[0].adresse||'';
   var ca=CRM.reduce(function(s,c){return s+c.montant},0);
   document.getElementById('kpiCa').textContent=eur(ca);
   document.getElementById('kpiDevis').textContent=CRM.filter(function(c){return c.statut!=='Terminé'}).length;
@@ -1083,6 +1092,13 @@ function qRender(){
   }
   var tot = qLinesData.reduce(function(s,l){ return s+l.total; },0) + (parseFloat(document.getElementById('qMo').value)||0);
   document.getElementById('qTotal').textContent = eur(Math.round(tot*100)/100);
+  var budget = parseFloat(document.getElementById('qBudget').value)||0;
+  var bMsg = document.getElementById('qBudgetMsg');
+  if(budget>0 && qLinesData.length){
+    var reste = budget-tot;
+    bMsg.textContent = reste>=0 ? ('✅ Dans le budget : il reste '+eur(Math.round(reste*100)/100)+' sur '+eur(budget)+'.') : ('⚠️ Budget dépassé de '+eur(Math.round(-reste*100)/100)+' (budget '+eur(budget)+').');
+    bMsg.style.color = reste>=0 ? '#35d07f' : '#ff7b7b';
+  } else if(bMsg) bMsg.textContent = '';
 }
 (function(){
   qFillProducts();
@@ -1090,6 +1106,7 @@ function qRender(){
   document.getElementById('qLong').addEventListener('input', qCalcSurface);
   document.getElementById('qHaut').addEventListener('input', qCalcSurface);
   document.getElementById('qMo').addEventListener('input', qRender);
+  document.getElementById('qBudget').addEventListener('input', qRender);
   document.getElementById('qAdd').addEventListener('click', function(){
     var p = qProd(); if(!p) return;
     var qte = Math.max(1, parseInt(document.getElementById('qQte').value,10)||1);
@@ -1564,6 +1581,28 @@ function sbLoad(){
       renderProjets();
     }).catch(function(){});
 }
+
+
+/* ---------- Magasins proches du chantier (annuaire indicatif) ---------- */
+var MAGASINS = [
+  { nom:'Point.P', ville:'Flize', cp:'08160', dist:'sur place', fort:'Matériaux lourds, placo, ciment, livraison chantier' },
+  { nom:'Leroy Merlin', ville:'Charleville-Mézières', cp:'08000', dist:'≈ 10 min', fort:'Peinture, sols, cuisine et salle de bain, retrait 2 h' },
+  { nom:'Castorama', ville:'Charleville-Mézières', cp:'08000', dist:'≈ 10 min', fort:'Électricité, plomberie, outillage' },
+  { nom:'Gedimat', ville:'Villers-Semeuse', cp:'08000', dist:'≈ 12 min', fort:'Bois, menuiserie, matériaux de gros œuvre' },
+  { nom:'Brico Dépôt', ville:'Sedan', cp:'08200', dist:'≈ 20 min', fort:'Prix bas sur carrelage, sanitaires et placo' },
+  { nom:'Brico Dépôt', ville:'Rethel', cp:'08300', dist:'≈ 35 min', fort:'Prix bas sur carrelage, sanitaires et placo' },
+  { nom:'Leroy Merlin', ville:'Reims', cp:'51100', dist:'≈ 55 min', fort:'Grand stock, showroom cuisine et salle de bain' },
+  { nom:'ManoMano (en ligne)', ville:'Livraison chantier', cp:'', dist:'24-72 h', fort:'Comparaison large, outillage et consommables' }
+];
+function fillStores(){
+  var zone = (document.getElementById('storeZone').value||'').toLowerCase();
+  var list = MAGASINS.filter(function(m){ return !zone || m.ville.toLowerCase().indexOf(zone)>-1 || (m.cp && zone.indexOf(m.cp)>-1) || zone.indexOf(m.ville.toLowerCase().split('-')[0])>-1; });
+  if(!list.length) list = MAGASINS;
+  document.getElementById('storeList').innerHTML = list.map(function(m){
+    return '<p style="margin:0 0 10px"><strong>'+escHtml(m.nom)+'</strong> — '+escHtml(m.ville)+(m.cp?' ('+m.cp+')':'')+' · '+escHtml(m.dist)+'<br><span class="mini">Points forts : '+escHtml(m.fort)+'.</span></p>';
+  }).join('');
+}
+(function(){ var b = document.getElementById('storeGo'); if(b) b.addEventListener('click', fillStores); })();
 
 /* ---------- Projets clients : avant / après, produits, liaison devis ---------- */
 var PROJETS = [];
