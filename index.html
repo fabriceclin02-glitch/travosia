@@ -532,45 +532,60 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 </div>
 
 
-<section id="creer-devis" data-page="accueil" style="padding-top:56px">
+<section class="section" id="creer-devis" data-page="accueil">
   <div class="wrap">
-    <p class="kicker">Créer mon devis</p>
-    <h2>Votre devis en 3 étapes, prix immédiat</h2>
-    <p style="color:var(--muted);max-width:680px">Photographiez votre pièce, choisissez vos matériaux, entrez votre surface : votre prix s'affiche aussitôt. Envoyez ensuite votre devis à Travosia pour le valider ensemble.</p>
-    <div class="app-card" style="margin-top:18px">
-      <h3>📸 1. Votre pièce, avant / après</h3>
-      <div style="display:flex;gap:14px;flex-wrap:wrap">
-        <div style="flex:1;min-width:150px"><p class="mini" style="margin:0 0 6px"><strong>AVANT</strong></p><div id="cPrevAvant" style="border:1px dashed #444;border-radius:10px;padding:22px 10px;text-align:center;color:var(--muted)">Votre photo avant travaux</div><label class="mini-btn" style="display:inline-block;margin-top:8px;cursor:pointer">📷 Prendre la photo avant<input type="file" accept="image/*" capture="environment" id="cFileAvant" hidden></label></div>
-        <div style="flex:1;min-width:150px"><p class="mini" style="margin:0 0 6px"><strong>APRÈS</strong></p><div id="cPrevApres" style="border:1px dashed #444;border-radius:10px;padding:22px 10px;text-align:center;color:var(--muted)">Le résultat que vous visez</div><label class="mini-btn" style="display:inline-block;margin-top:8px;cursor:pointer">📷 Prendre la photo après<input type="file" accept="image/*" capture="environment" id="cFileApres" hidden></label></div>
+    <div class="center">
+      <span class="tag">✨ Votre projet en images</span>
+      <h2>Photographiez votre pièce, <span class="grad">voyez-la rénovée</span></h2>
+      <p class="lead">Prenez la photo de votre pièce, générez son image « après » travaux, puis envoyez-nous votre demande : l'artisan vous répond avec un devis gratuit et sans engagement.</p>
+    </div>
+    <div class="card" style="max-width:900px;margin:26px auto 0">
+      <h3>📸 1. Votre pièce, avant et après</h3>
+      <div class="ba-photos">
+        <div>
+          <p class="mini" style="margin-bottom:6px"><strong>AVANT</strong> — la photo de votre pièce aujourd'hui</p>
+          <div class="ba-frame" id="cPrevAvant"><span>📷 Aucune photo<br><span class="mini">Caméra ou fichier</span></span></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-neon" type="button" id="cCamAvant" style="flex:1">📷 Prendre la photo</button>
+            <label class="btn btn-ghost" style="flex:1;text-align:center;cursor:pointer">📁 Choisir un fichier<input id="cFileAvant" type="file" accept="image/*" capture="environment" hidden></label>
+          </div>
+        </div>
+        <div>
+          <p class="mini" style="margin-bottom:6px"><strong>APRÈS</strong> — généré par notre outil, ou votre photo si les travaux sont faits</p>
+          <div class="ba-frame" id="cPrevApres"><span>✨ Votre après apparaîtra ici<br><span class="mini">Bouton « Générer l'après » ci-dessous</span></span></div>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-neon" type="button" id="cCamApres" style="flex:1">📷 Prendre la photo</button>
+            <label class="btn btn-ghost" style="flex:1;text-align:center;cursor:pointer">📁 Choisir un fichier<input id="cFileApres" type="file" accept="image/*" capture="environment" hidden></label>
+          </div>
+        </div>
       </div>
-      <div id="cCompare"></div>
-      <h3 style="margin-top:26px">🧱 2. Vos matériaux et votre surface</h3>
-      <label>Matériau (revêtements Clipia Stick)<select id="cProduit"></select></label>
+      <div id="cCompare" style="margin-top:14px"></div>
+      <p class="mini" id="cCamMsg" role="status" style="margin-top:8px"></p>
+      <button class="btn btn-neon" type="button" id="cGen" style="width:100%;margin-top:10px">✨ Générer l'après de ma pièce</button>
+      <p class="mini" id="cGenMsg" role="status" style="margin-top:8px">À partir de votre photo « avant », notre outil génère l'image de votre pièce rénovée : un aperçu d'inspiration pour vous projeter. Le devis officiel est établi gratuitement par l'artisan après votre envoi.</p>
+      <h3 style="margin-top:26px">📐 2. Votre pièce et vos travaux</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <label>Longueur (m)<input id="cLong" type="number" min="0" step="0.1" placeholder="Ex. : 5"></label>
         <label>Hauteur (m)<input id="cHaut" type="number" min="0" step="0.1" placeholder="Ex. : 4"></label>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
-        <label>Surface calculée (m²)<input id="cSurface" type="number" readonly></label>
-        <label>Quantité<input id="cQte" type="number" min="1" step="1" value="1"></label>
-        <label>Prix<input id="cUnit" readonly></label>
-      </div>
-      <button class="btn btn-ghost" type="button" id="cAdd" style="width:100%;margin:6px 0 12px">➕ Ajouter ce matériau à mon devis</button>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Matériau</th><th>Surface</th><th>Qté</th><th>Prix</th><th></th></tr></thead><tbody id="cLines"><tr><td colspan="5">Aucun matériau pour le moment — choisissez votre premier revêtement ci-dessus.</td></tr></tbody></table></div>
-      <button class="btn btn-neon" type="button" id="cGen" style="width:100%;margin-top:14px">✨ Générer l'après de ma pièce</button>
-      <p class="mini" id="cGenMsg" role="status" style="margin-top:8px">Avec votre photo « avant » et vos matériaux choisis, nous générons l'image « après » de votre pièce : elle apparaîtra ci-dessus, à comparer avec le curseur.</p>
-      <h3 style="margin-top:26px">💶 3. Votre prix</h3>
-      <p style="font-size:1.3rem;margin:8px 0">Votre prix : <strong id="cTotal">0 €</strong></p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <label>Votre nom<input id="cNom" placeholder="Votre nom"></label>
-        <label>Votre téléphone<input id="cTel" type="tel" placeholder="06 00 00 00 00"></label>
+        <label>Surface calculée (m²)<input id="cSurface" type="number" readonly></label>
+        <label>Type de travaux
+          <select id="cType">
+            <option>Rénovation complète</option><option>Sol</option><option>Murs</option>
+            <option>Cuisine</option><option>Salle de bain</option><option>Peinture</option><option>Autre</option>
+          </select></label>
       </div>
-      <label>Votre email<input id="cEmail" type="email" placeholder="vous@exemple.fr"></label>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn btn-neon" type="button" id="cSend">✉️ Recevoir mon devis par e-mail</button>
-        <button class="btn btn-ghost" type="button" id="cCopy">📋 Copier mon devis</button>
+      <label style="margin-top:12px">Décrivez votre projet<textarea id="cDesc" rows="3" placeholder="Ex. : refaire le sol et les murs du salon, style moderne et lumineux…"></textarea></label>
+      <h3 style="margin-top:26px">📞 3. Vos coordonnées</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <label>Votre nom<input id="cNom" placeholder="Ex. : Marie Dupont"></label>
+        <label>Téléphone<input id="cTel" type="tel" placeholder="06 00 00 00 00"></label>
+        <label>E-mail<input id="cEmail" type="email" placeholder="vous@exemple.fr"></label>
       </div>
-      <p class="mini" id="cMsg" role="status" style="margin-top:10px"></p>
+      <button class="btn btn-neon" type="button" id="cSend" style="width:100%;margin-top:14px">✉️ Envoyer ma demande de devis gratuit</button>
+      <button class="btn btn-ghost" type="button" id="cCopy" style="width:100%;margin-top:8px">📋 Copier ma demande</button>
+      <p class="mini" id="cMsg" role="status" style="margin-top:8px">L'envoi ouvre votre messagerie, déjà remplie — pensez à joindre vos photos avant / après au message. L'artisan vous répond sous 24 h ouvrées.</p>
     </div>
   </div>
 </section>
@@ -692,23 +707,23 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   <div class="wrap">
     <p class="kicker">Pièce par pièce</p>
     <h2>Toutes les pièces, <span class="n">tout ce qui a été fait</span></h2>
-    <p class="lede">Chaque pièce de l'appartement a été reprise entièrement. Basculez entre l'avant et l'après, et retrouvez pour chacune les travaux réalisés et le revêtement Clipia Stick utilisé.</p>
+    <p class="lede">Chaque pièce de l'appartement a été reprise entièrement. Basculez entre l'avant et l'après, et retrouvez pour chacune les travaux réalisés et le revêtement utilisé.</p>
     <div class="rooms" id="rooms"></div>
   </div>
 </section>
 
 <section id="revetements" data-page="poses">
   <div class="wrap">
-    <p class="kicker">Revêtements Clipia Stick</p>
+    <p class="kicker">Nos revêtements</p>
     <h2>Ce qui a été posé, <span class="n">pièce par pièce</span></h2>
-    <p class="lede">Le rendu « pierre, marbre et métal » de cet appartement ne vient pas de matériaux lourds et coûteux : ce sont les revêtements adhésifs et clipsables de notre boutique Clipia Stick, posés directement sur l'existant, sans démolition.</p>
+    <p class="lede">Le rendu « pierre, marbre et métal » de cet appartement ne vient pas de matériaux lourds et coûteux : ce sont nos revêtements adhésifs et clipsables de notre sélection, posés directement sur l’existant, sans démolition.</p>
     <div class="mats">
-      <div class="mat-card"><h3>Dalles PVC adhésives — Chêne clair</h3><p>Sol imitation parquet posé lame par lame sur l'ancien revêtement, après ragréage. Chaleureux, silencieux, résistant à l'eau.</p><div class="where">Salon · Chambre · Entrée</div></div>
-      <div class="mat-card"><h3>Panneaux muraux adhésifs — Marbre Calacatta</h3><p>Grands panneaux effet marbre veiné or, posés sur le mur TV du salon et sur tous les murs de la salle de bain, douche comprise.</p><div class="where">Salon · Salle de bain</div></div>
-      <div class="mat-card"><h3>Panneaux muraux 3D — Relief géométrique</h3><p>Panneaux décoratifs en relief derrière la tête de lit, rétroéclairés par un ruban LED pour un effet futuriste.</p><div class="where">Chambre</div></div>
-      <div class="mat-card"><h3>Crédence adhésive — Inox brossé</h3><p>Film métallique argenté résistant à la chaleur et aux projections, posé entre le plan de travail et les meubles hauts.</p><div class="where">Cuisine</div></div>
-      <div class="mat-card"><h3>Film adhésif plan de travail — Marbre</h3><p>Recouvrement complet de l'îlot et du plan de travail : effet marbre veiné or, surface lessivable, aucune dépose.</p><div class="where">Cuisine</div></div>
-      <div class="mat-card"><h3>Vinyle adhésif — Béton ciré anthracite</h3><p>Revêtement mural effet béton pour l'entrée, associé au sol chêne et à un liseré LED intégré au sol et au plafond.</p><div class="where">Entrée · Couloir</div></div>
+      <div class="mat-card"><h3>Lames de sol vinyle — grain de bois</h3><p>Le sol imitation bois de l’appartement : posé lame par lame sur l’ancien revêtement, après ragréage. Chaleureux, silencieux, résistant à l’eau.</p><div class="where">Salon · Chambre · Entrée</div></div>
+      <div class="mat-card"><h3>Panneaux muraux — marbre noir et or</h3><p>Les panneaux effet marbre veiné or du mur TV du salon et des murs de la salle de bain, douche comprise.</p><div class="where">Salon · Salle de bain</div></div>
+      <div class="mat-card"><h3>Panneaux muraux 3D — PVC blanc</h3><p>Les panneaux décoratifs en relief derrière la tête de lit, rétroéclairés par un ruban LED pour un effet futuriste.</p><div class="where">Chambre</div></div>
+      <div class="mat-card"><h3>Film adhésif — fini céramique blanc</h3><p>La crédence de la cuisine : film fini céramique résistant aux projections, posé entre le plan de travail et les meubles hauts.</p><div class="where">Cuisine</div></div>
+      <div class="mat-card"><h3>Recouvrement de plan de travail — effet marbre</h3><p>Le recouvrement de l’îlot et du plan de travail : effet marbre, surface lessivable, aucune dépose.</p><div class="where">Cuisine</div></div>
+      <div class="mat-card"><h3>Enduit décoratif coloré effet sable</h3><p>La finition minérale des murs de l’entrée, associée au sol grain de bois et à un liseré LED intégré au sol et au plafond.</p><div class="where">Entrée · Couloir</div></div>
     </div>
   </div>
 </section>
@@ -717,7 +732,7 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   <div class="wrap">
     <p class="kicker">En chantier</p>
     <h2>La pose des revêtements, <span class="n">étape par étape</span></h2>
-    <p class="lede">Chaque pose décomposée en aperçu animé : préparation du support, pose du revêtement Clipia Stick, finitions. Touchez une pose pour lancer son aperçu animé, image par image.</p>
+    <p class="lede">Chaque pose décomposée en aperçu animé : préparation du support, pose de nos revêtements, finitions. Touchez une pose pour lancer son aperçu animé, image par image.</p>
     <div class="vids">
       <button class="vid" data-video="sol">
         <span class="ph"><img src="asset-14.jpg" alt="Pose des dalles PVC adhésives effet chêne dans l'entrée rénovée"><span class="play"><i>▶</i></span><span class="dur">Pose · 9 s</span></span>
@@ -725,7 +740,7 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
       </button>
       <button class="vid" data-video="marbre">
         <span class="ph"><img src="asset-10.jpg" alt="Pose des panneaux muraux adhésifs effet marbre dans la salle de bain rénovée"><span class="play"><i>▶</i></span><span class="dur">Pose · 9 s</span></span>
-        <span class="body"><h3>Pose des panneaux marbre — salle de bain</h3><p>Découpe, collage des panneaux Calacatta et joints silicone, douche comprise.</p></span>
+        <span class="body"><h3>Pose des panneaux marbre — salle de bain</h3><p>Découpe, collage des panneaux effet marbre et joints silicone, douche comprise.</p></span>
       </button>
       <button class="vid" data-video="panneaux">
         <span class="ph"><img src="asset-12.jpg" alt="Pose des panneaux muraux 3D rétroéclairés dans la chambre rénovée"><span class="play"><i>▶</i></span><span class="dur">Pose · 9 s</span></span>
@@ -742,7 +757,7 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     <p class="lede">Travosia, artisan en rénovation du bâtiment et de l'intérieur, coordonne l'ensemble du chantier — comme sur cet appartement, repris de la démolition aux finitions.</p>
     <div class="trades">
       <div class="trade"><div class="ic">🎨</div><h3>Peinture &amp; enduits</h3><p>Reprise des murs fissurés, enduits, sous-couches et peintures de finition aux teintes choisies avec vous.</p></div>
-      <div class="trade"><div class="ic">🧱</div><h3>Carrelage &amp; revêtements</h3><p>Carrelage, dalles PVC, panneaux muraux et films adhésifs Clipia Stick, sols et murs, pièces humides comprises.</p></div>
+      <div class="trade"><div class="ic">🧱</div><h3>Carrelage &amp; revêtements</h3><p>Carrelage, dalles PVC, panneaux muraux et films adhésifs de notre sélection, sols et murs, pièces humides comprises.</p></div>
       <div class="trade"><div class="ic">⚡</div><h3>Électricité</h3><p>Remise aux normes du tableau, nouvelles prises et éclairages, rubans LED et liserés lumineux intégrés.</p></div>
       <div class="trade"><div class="ic">🧊</div><h3>Isolation</h3><p>Isolation des murs et du plafond, traitement des ponts thermiques et confort phonique entre pièces.</p></div>
       <div class="trade"><div class="ic">🚿</div><h3>Plomberie &amp; salle de bain</h3><p>Remplacement complet des réseaux, douche à l'italienne, double vasque et robinetterie dorée.</p></div>
@@ -782,7 +797,7 @@ footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
               <option>Rénovation d'une pièce</option>
               <option>Cuisine</option>
               <option>Salle de bain</option>
-              <option>Peinture / revêtements Clipia Stick</option>
+              <option>Peinture / revêtements</option>
               <option>Électricité / isolation</option>
               <option>Autre projet</option>
             </select></div>
@@ -891,23 +906,23 @@ var ROOMS=[
  {id:'salon', name:'Salon — pièce de vie', before:'asset-05.jpg', after:'asset-06.jpg',
   desc:'La pièce la plus dégradée de l\u2019appartement : plafond écaillé, murs fissurés, parquet détruit.',
   works:['Démolition complète et reprise des murs et du plafond','Nouvelle électricité et liseré LED intégré','Mur TV en panneaux marbre, mobilier sur mesure'],
-  mat:'Panneaux muraux adhésifs Marbre Calacatta + dalles PVC Chêne clair — Clipia Stick'},
+  mat:'Panneaux muraux effet marbre noir et or + lames de sol vinyle grain de bois'},
  {id:'cuisine', name:'Cuisine', before:'asset-07.jpg', after:'asset-08.jpg',
   desc:'Cuisine d\u2019origine hors d\u2019usage : meubles cassés, carrelage jauni, sol arraché.',
   works:['Dépose complète et reprise plomberie / électricité','Meubles neufs, poignées métal doré, éclairage sous meubles hauts','Îlot central recouvert effet marbre veiné or'],
-  mat:'Film adhésif plan de travail Marbre + crédence adhésive Inox brossé — Clipia Stick'},
+  mat:'Recouvrement de plan de travail effet marbre + film adhésif fini céramique'},
  {id:'sdb', name:'Salle de bain', before:'asset-09.jpg', after:'asset-10.jpg',
   desc:'Baignoire rouillée, miroir brisé, carrelage fissuré et tuyauterie apparente corrodée.',
   works:['Plomberie entièrement refaite, douche à l\u2019italienne créée','Double vasque sur meuble anthracite, robinetterie dorée','Miroir rétroéclairé et niche de douche lumineuse'],
-  mat:'Panneaux muraux adhésifs Marbre Calacatta grand format, pose douche comprise — Clipia Stick'},
+  mat:'Panneaux muraux effet marbre noir et or, pose douche comprise'},
  {id:'chambre', name:'Chambre', before:'asset-11.jpg', after:'asset-12.jpg',
   desc:'Papier peint arraché, parquet effondré, murs marqués par l\u2019humidité.',
   works:['Traitement des murs, isolation et peinture complète','Tête de lit en panneaux relief rétroéclairés','Nouveau sol chêne et éclairage d\u2019ambiance chaud'],
-  mat:'Panneaux muraux 3D Relief géométrique + dalles PVC Chêne clair — Clipia Stick'},
+  mat:'Panneaux muraux 3D blancs + lames de sol vinyle grain de bois'},
  {id:'entree', name:'Entrée & couloir', before:'asset-13.jpg', after:'asset-14.jpg',
   desc:'Entrée sinistrée : porte dégradée, murs fissurés de haut en bas, sol détruit.',
   works:['Reprise complète des murs en effet béton ciré','Porte d\u2019entrée neuve, console sur mesure','Liseré LED au sol et au plafond'],
-  mat:'Vinyle adhésif Béton ciré anthracite + dalles PVC Chêne clair — Clipia Stick'}
+  mat:'Enduit décoratif effet sable + lames de sol vinyle grain de bois'}
 ];
 var roomsEl=document.getElementById('rooms');
 ROOMS.forEach(function(r){
@@ -938,7 +953,7 @@ var VIDEOS={
    desc:'Aperçu animé de la pose : du sol détruit de l\u2019entrée aux dalles PVC chêne posées, plinthes comprises.',
    steps:['1 · Ragréage du sol existant','2 · Pose des dalles PVC adhésives, lame par lame','3 · Plinthes et finitions — rendu final']},
  marbre:{title:'Pose des panneaux marbre — salle de bain', before:'asset-09.jpg', after:'asset-10.jpg',
-   desc:'Aperçu animé de la pose : de la baignoire rouillée aux panneaux marbre Calacatta et à la douche à l\u2019italienne.',
+   desc:'Aperçu animé de la pose : de la baignoire rouillée aux panneaux marbre noir et or et à la douche à l\u2019italienne.',
    steps:['1 · Préparation et étanchéité des murs','2 · Collage des panneaux marbre grand format','3 · Joints silicone et robinetterie dorée — rendu final']},
  panneaux:{title:'Pose des panneaux 3D — chambre', before:'asset-11.jpg', after:'asset-12.jpg',
    desc:'Aperçu animé de la pose : du papier peint arraché au mur 3D rétroéclairé derrière la tête de lit.',
@@ -968,112 +983,97 @@ document.getElementById('modalClose').addEventListener('click',function(){ modal
 modal.addEventListener('click',function(e){ if(e.target===modal){ modal.classList.remove('open','playing'); clearInterval(stepTimer); } });
 
 
-/* ---------- Créer mon devis (client) : photo, matériaux Clipia Stick, m², prix ---------- */
-var STICK = [{"n":"Panneaux muraux 3D marbre noir et or — lot de 20 pièces","c":"murs","p":41.99,"v":3.6,"i":"https://clipia-stick.clipiax10-ultra.com/asset-07.webp"},{"n":"Lames de sol vinyle grain de bois — lot de 36 pièces (5,02 m²)","c":"sol","p":55.37,"v":5.02,"i":"https://clipia-stick.clipiax10-ultra.com/asset-40.webp"},{"n":"Lames de sol vinyle effet parquet marron foncé — lot de 36 pièces (5,00 m²)","c":"sol","p":60.19,"v":5.0,"i":"https://clipia-stick.clipiax10-ultra.com/asset-45.webp"},{"n":"Lames de sol vinyle imitation bois — lot de 50 pièces (3,48 m²)","c":"sol","p":46.26,"v":3.48,"i":"https://clipia-stick.clipiax10-ultra.com/asset-50.webp"},{"n":"Carreaux de sol vinyle aspect bois 45 × 15 cm — lots de 20 ou 40 pièces","c":"sol","p":20.1,"v":1.35,"i":"https://clipia-stick.clipiax10-ultra.com/asset-55.webp"},{"n":"Dalles de sol vinyle imitation bois gris minimaliste — lot de 72 pièces (10,07 m²)","c":"sol","p":112.85,"v":10.07,"i":"https://clipia-stick.clipiax10-ultra.com/asset-60.webp"},{"n":"Planches de sol vinyle aspect bois — lots de 18 ou 36 pièces","c":"sol","p":34.3,"v":2.5,"i":"https://clipia-stick.clipiax10-ultra.com/asset-65.webp"},{"n":"Carreaux de sol vinyle bois blanc et gris — lot de 20 pièces (7,2 m²)","c":"sol","p":33.04,"v":7.2,"i":"https://clipia-stick.clipiax10-ultra.com/asset-75.webp"},{"n":"Planches de sol vinyle texture bois — lot de 36 pièces (5,02 m²)","c":"sol","p":55.37,"v":5.02,"i":"https://clipia-stick.clipiax10-ultra.com/asset-79.webp"},{"n":"Carreaux de sol vinyle 30 × 30 cm — lot de 20 pièces (1,8 m²)","c":"sol","p":34.01,"v":1.8,"i":"https://clipia-stick.clipiax10-ultra.com/asset-83.webp"},{"n":"Papier peint 3D autocollant effet bois — lots de 3 ou 6 rouleaux","c":"murs","p":41.99,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-87.webp"},{"n":"Panneaux muraux 3D PVC blanc — lot de 20 pièces (1,8 m²)","c":"murs","p":30.9,"v":1.8,"i":"https://clipia-stick.clipiax10-ultra.com/asset-91.webp"},{"n":"Panneaux muraux 3D texture brique — lots de 10, 20 ou 50 pièces","c":"murs","p":54.15,"v":0.9,"i":"https://clipia-stick.clipiax10-ultra.com/asset-126.webp"},{"n":"Film adhésif PVC blanc fini céramique — 500 × 61 cm (3,05 m²)","c":"plans","p":41.99,"v":3.05,"i":"https://clipia-stick.clipiax10-ultra.com/asset-138.webp"},{"n":"Papier contact marbre pour plan de travail — 45 cm × 3 m (1,35 m²)","c":"plans","p":36.2,"v":1.35,"i":"https://clipia-stick.clipiax10-ultra.com/asset-142.webp"},{"n":"Kit d'outils professionnel pour pose de papier peint et revêtements adhésifs","c":"outils","p":20.93,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-150.webp"},{"n":"Kit de lissage pour papier peint autocollant et films vinyle","c":"outils","p":7.69,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-154.webp"},{"n":"Ensemble de 4 outils pour papier peint — grattoir rouge inclus","c":"outils","p":9.21,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-158.webp"},{"n":"Kit revêtement de sol époxy décoratif effet marbre","c":"enduits","p":57.97,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-184.webp"},{"n":"Enduit décoratif coloré effet sable","c":"enduits","p":31.05,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-203.webp"},{"n":"Pigment sable coloré bleu pour époxy","c":"enduits","p":33.1,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-186.webp"},{"n":"Pigment époxy blanc","c":"enduits","p":33.59,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-189.webp"},{"n":"Gel nettoyant toilettes parfum gardénia — lot de 2 boîtes","c":"entretien","p":13.02,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-180.webp"},{"n":"Colle de construction forte et résistante à l'eau — 260 ml","c":"entretien","p":15.16,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-201.webp"},{"n":"Nettoyeur vapeur portable — 17 accessoires","c":"entretien","p":60.12,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-207.webp"},{"n":"Pulvérisateur électrique portable sans fil 5 L — 3 buses","c":"entretien","p":37.72,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-213.webp"},{"n":"Kit revêtement de sol époxy métallique autonivelant — 3 kg, gris clair","c":"reagreage","p":80.04,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-209.webp"},{"n":"Enduit de rebouchage prêt à l'emploi","c":"reagreage","p":29.82,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-195.webp"},{"n":"Ciment blanc — joints et réparations","c":"reagreage","p":13.5,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-198.webp"},{"n":"Kit de sol époxy autonivelant","c":"reagreage","p":72.81,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-192.webp"},{"n":"Lingettes nettoyantes parfumées — lot de 5 paquets de 30 (150 lingettes)","c":"entretien","p":10.44,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-216.webp"},{"n":"Lingettes microfibre en rouleau — lot de 50 pièces (20 × 20 cm)","c":"entretien","p":9.87,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-221.webp"},{"n":"Rouleau de sol PVC adhésif motif bois — 50 cm × 10 m","c":"sol","p":33.04,"v":5.0,"i":"https://clipia-stick.clipiax10-ultra.com/asset-227.webp"},{"n":"Rouleau de sol PVC adhésif motif marbre — 60 cm × 10 m","c":"sol","p":34.01,"v":6.0,"i":"https://clipia-stick.clipiax10-ultra.com/asset-229.webp"},{"n":"Rouleau de sol PVC adhésif motif bois épais — 50 × 1000 cm","c":"sol","p":55.37,"v":5.0,"i":"https://clipia-stick.clipiax10-ultra.com/asset-233.webp"},{"n":"Rouleau de sol PVC adhésif motif marbre épais — 40 × 1000 cm","c":"sol","p":27.57,"v":4.0,"i":"https://clipia-stick.clipiax10-ultra.com/asset-237.webp"},{"n":"Rouleau de sol PVC adhésif motif marbre — 40 cm × 10 m","c":"sol","p":19.14,"v":4.0,"i":"https://clipia-stick.clipiax10-ultra.com/asset-241.webp"},{"n":"Film adhésif marbre noir et blanc pour meubles et placards","c":"plans","p":7.31,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-244.webp"},{"n":"Papier adhésif marbre à lignes noires et blanches — 40 cm × 5 m","c":"plans","p":6.5,"v":2.0,"i":"https://clipia-stick.clipiax10-ultra.com/asset-248.webp"},{"n":"Papier contact adhésif imitation marbre pour meubles — 40 cm × 3 m","c":"plans","p":8.93,"v":1.2,"i":"https://clipia-stick.clipiax10-ultra.com/asset-252.webp"},{"n":"Autocollants muraux imitation carrelage marbre — lot de 100 pièces","c":"murs","p":19.33,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-256.webp"},{"n":"Panneaux muraux PVC effet marbre 60 × 60 cm — lot de 2 packs","c":"murs","p":30.9,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-262.webp"},{"n":"Panneaux muraux adhésifs 3D PVC texture marbre — 30 × 60 cm","c":"murs","p":10.79,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-264.webp"},{"n":"Rouleau de sol adhésif marbre imitation carrelage","c":"sol","p":13.64,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-269.webp"},{"n":"Carreaux de sol autocollants PVC imitation bois — 30 × 30 cm","c":"sol","p":48.55,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-273.webp"},{"n":"Feuille autocollante de rénovation portes et meubles — largeur 45 cm, décor bois châtaignier","c":"plans","p":12.17,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-277.webp"},{"n":"Film de rénovation meubles imitation bois — lot de 3 rouleaux 40 cm × 3 m","c":"plans","p":41.99,"v":3.6,"i":"https://clipia-stick.clipiax10-ultra.com/asset-281.webp"},{"n":"Perceuse-visseuse sans fil avec lampe de travail","c":"outils","p":31.88,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-285.webp"},{"n":"Perceuse-visseuse sans fil — couple réglable, lumière LED, boîte de transport","c":"outils","p":31.22,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-289.webp"},{"n":"Feuille de rénovation stratifié chêne — largeur 90 cm, 210 microns","c":"plans","p":17.67,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-293.webp"},{"n":"Panneaux muraux PVC 3D effet carrelage — 30 × 30 cm, à peler et coller","c":"murs","p":37.27,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-297.webp"},{"n":"Carreaux muraux adhésifs motif marbre — lot de 42 pièces","c":"murs","p":38.98,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-301.webp"},{"n":"Dalles de sol vinyle PVC effet bois — longues planches autocollantes","c":"sol","p":35.77,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-305.webp"},{"n":"Aspirateur portable sans fil — maison et voiture","c":"entretien","p":16.11,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-309.webp"},{"n":"Papier peint autocollant imitation bois — lot de 2 rouleaux 40 cm × 3 m","c":"plans","p":27.51,"v":2.4,"i":"https://clipia-stick.clipiax10-ultra.com/asset-313.webp"},{"n":"Nettoyeur vapeur haute pression 4,5 bar — multi-surfaces portable","c":"entretien","p":37.9,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-318.webp"},{"n":"Panneaux muraux PVC effet carrelage — à peler et coller, étanches","c":"murs","p":39.84,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-321.webp"},{"n":"Kit d'accessoires de bricolage — 49+1 pièces","c":"outils","p":27.51,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-325.webp"},{"n":"Ruban adhésif double face nano transparent","c":"indispensables","p":8.23,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-358.webp"},{"n":"Perceuse sans fil avec kit 24 pièces","c":"outils","p":30.7,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-361.webp"},{"n":"Carreaux muraux autocollants aspect marbre — lot de 21","c":"murs","p":33.82,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-365.webp"},{"n":"Panneaux muraux bois 3D en mousse — lot de 3 rouleaux","c":"murs","p":41.99,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-369.webp"},{"n":"Dalles de terrasse extérieures en bois à emboîter","c":"sol","p":59.7,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-373.webp"},{"n":"Carreaux de sol autocollants PVC aspect marbre","c":"sol","p":44.48,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-377.webp"},{"n":"Panneaux muraux 3D PVC fleur blanche 30 × 30 cm","c":"murs","p":19.92,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-381.webp"},{"n":"Panneaux muraux autocollants PVC carreaux de marbre","c":"murs","p":41.99,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-329.webp"},{"n":"Film autocollant comptoir cuisine effet marbre","c":"plans","p":25.82,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-333.webp"},{"n":"Film PVC rénovation meubles de cuisine","c":"plans","p":16.51,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-337.webp"},{"n":"Perceuse sans fil 21V 45 Nm avec 2 batteries et étui","c":"outils","p":27.76,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-341.webp"},{"n":"Télémètre laser 100 m rechargeable USB","c":"outils","p":28.53,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-346.webp"},{"n":"Aspirateur sans fil 3-en-1 rechargeable","c":"entretien","p":87.79,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-349.webp"},{"n":"Peinture de protection élastique","c":"enduits","p":30.76,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-385.webp"},{"n":"Kit d'auto-nivellement pour sols","c":"reagreage","p":67.02,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-389.webp"},{"n":"Revêtement de sol vinyle PVC autocollant — 54 pièces","c":"sol","p":63.74,"v":4.8,"i":"https://clipia-stick.clipiax10-ultra.com/asset-394.webp"},{"n":"Niveau laser auto-nivelant","c":"outils","p":60.21,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-397.webp"},{"n":"Kit d'installation de revêtement de sol avec espaceurs","c":"outils","p":35.15,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-401.webp"},{"n":"Kit d'installation de sol stratifié — 63 pièces","c":"outils","p":42.15,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-405.webp"},{"n":"Stickers muraux auto-adhésifs motif marbre 3D — lot de 50","c":"murs","p":27.08,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-410.webp"},{"n":"Papier peint auto-adhésif brillant imitation marbre 30 × 30 cm — lot de 50","c":"murs","p":41.99,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-413.webp"},{"n":"Dalles de sol vinyle auto-adhésives imitation bois 30 × 30 cm","c":"sol","p":55.92,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-417.webp"},{"n":"Film laminé auto-adhésif portes et meubles décor chêne — 45 cm","c":"plans","p":12.17,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-421.webp"},{"n":"Feuille de rénovation auto-adhésive meubles décor chêne — 45 cm","c":"plans","p":12.17,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-425.webp"},{"n":"Perceuse à percussion sans fil avec 2 batteries et accessoires","c":"outils","p":40.81,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-429.webp"},{"n":"Mini ponceuse à bande sans fil 20V — 12 bandes abrasives","c":"outils","p":33.29,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-433.webp"},{"n":"Nettoyeur haute pression sans fil 21V — 2 batteries","c":"entretien","p":46.59,"v":null,"i":"https://clipia-stick.clipiax10-ultra.com/asset-437.webp"}];
-var CATL = {sol:'Sols', murs:'Murs', plans:'Plans de travail', outils:'Outils', entretien:'Entretien', enduits:'Enduits', reagreage:'Réagréage', indispensables:'Les Indispensables'};
-var cLinesData = [], cPhotos = {avant:null, apres:null};
-function cUnitPrice(p){ return Math.round(p*1.5*100)/100; }
-function cFillProducts(){
-  var sel = document.getElementById('cProduit'); if(!sel) return;
-  var cats = [];
-  STICK.forEach(function(p){ if(cats.indexOf(p.c)<0) cats.push(p.c); });
-  sel.innerHTML = cats.map(function(c){
-    var opts = STICK.map(function(p,i){ return p.c===c ? '<option value="'+i+'">'+escHtml(p.n)+' — '+eur(cUnitPrice(p.p))+(p.v?(' (couvre '+(''+p.v).replace('.',',')+' m²)'):'')+'</option>' : ''; }).join('');
-    return '<optgroup label="'+escHtml(CATL[c]||c)+'">'+opts+'</optgroup>';
-  }).join('');
-  cSyncQty();
+/* ---------- Créer mon devis (client) : photos, pièce, formulaire ---------- */
+var cPhotos = { avant: null, apres: null };
+function cLirePhoto(input, slot){
+  var f = input.files && input.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    cPhotos[slot] = r.result;
+    var prev = document.getElementById(slot==='avant' ? 'cPrevAvant' : 'cPrevApres');
+    prev.innerHTML = '<img src="'+r.result+'" alt="Photo '+(slot==='avant'?'avant':'après')+' de votre pièce" style="width:100%;border-radius:10px;display:block">';
+    cCompareRender();
+  };
+  r.readAsDataURL(f);
 }
-function cProd(){ var sel=document.getElementById('cProduit'); return STICK[parseInt(sel.value,10)||0]; }
-function cCalcSurface(){
-  var L = parseFloat(document.getElementById('cLong').value)||0;
-  var H = parseFloat(document.getElementById('cHaut').value)||0;
-  document.getElementById('cSurface').value = (Math.round(L*H*100)/100)||'';
-  cSyncQty();
-}
-function cSyncQty(){
-  var p = cProd(); if(!p) return;
-  document.getElementById('cUnit').value = eur(cUnitPrice(p.p));
-  var s = parseFloat(document.getElementById('cSurface').value)||0;
-  if(p.v && s>0){ document.getElementById('cQte').value = Math.max(1, Math.ceil(s/p.v)); }
-}
-function cRender(){
-  var tb = document.getElementById('cLines');
-  if(!cLinesData.length){ tb.innerHTML = '<tr><td colspan="5">Aucun matériau pour le moment — choisissez votre premier revêtement ci-dessus.</td></tr>'; }
-  else{
-    tb.innerHTML = cLinesData.map(function(l,i){
-      return '<tr><td>'+escHtml(l.nom)+'</td><td>'+(l.surface?(''+l.surface).replace('.',',')+' m²':'—')+'</td><td>'+l.qte+'</td><td>'+eur(l.total)+'</td><td><button type="button" class="mini-btn" data-cdel="'+i+'">✕</button></td></tr>';
-    }).join('');
-    tb.querySelectorAll('[data-cdel]').forEach(function(b){ b.addEventListener('click', function(){ cLinesData.splice(parseInt(b.dataset.cdel,10),1); cRender(); }); });
+function cOuvrirCamera(slot){
+  var msg = document.getElementById('cCamMsg');
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    msg.textContent = 'La caméra n\u2019est pas disponible ici : utilisez « Choisir un fichier » pour envoyer votre photo.';
+    document.getElementById(slot==='avant' ? 'cFileAvant' : 'cFileApres').click();
+    return;
   }
-  var tot = cLinesData.reduce(function(s,l){ return s+l.total; },0);
-  document.getElementById('cTotal').textContent = eur(Math.round(tot*100)/100);
-}
-function cPhoto(inputId, prevId, frame){
-  var inp = document.getElementById(inputId); if(!inp) return;
-  inp.addEventListener('change', function(){
-    var f = inp.files && inp.files[0]; if(!f) return;
-    var r = new FileReader();
-    r.onload = function(){
-      cPhotos[frame] = r.result;
-      document.getElementById(prevId).innerHTML = '<img src="'+r.result+'" alt="Photo '+frame+'" style="width:100%;border-radius:10px;display:block">';
-      cCompareRender();
-    };
-    r.readAsDataURL(f);
-  });
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
+    .then(function(stream){
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'position:fixed;inset:0;background:rgba(5,8,12,.94);z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px';
+      wrap.innerHTML = '<video autoplay playsinline style="max-width:100%;max-height:70vh;border-radius:12px"></video><div style="display:flex;gap:10px"><button class="btn btn-neon" type="button">📸 Capturer</button><button class="btn btn-ghost" type="button">Annuler</button></div>';
+      document.body.appendChild(wrap);
+      var video = wrap.querySelector('video'); video.srcObject = stream;
+      function fermer(){ stream.getTracks().forEach(function(t){ t.stop(); }); wrap.remove(); }
+      wrap.querySelectorAll('button')[1].addEventListener('click', fermer);
+      wrap.querySelectorAll('button')[0].addEventListener('click', function(){
+        var c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
+        c.getContext('2d').drawImage(video, 0, 0);
+        cPhotos[slot] = c.toDataURL('image/jpeg', 0.9);
+        var prev = document.getElementById(slot==='avant' ? 'cPrevAvant' : 'cPrevApres');
+        prev.innerHTML = '<img src="'+cPhotos[slot]+'" alt="Photo '+(slot==='avant'?'avant':'après')+' de votre pièce" style="width:100%;border-radius:10px;display:block">';
+        cCompareRender(); fermer();
+        msg.textContent = '✓ Photo '+(slot==='avant'?'« avant »':'« après »')+' enregistrée.';
+      });
+    })
+    .catch(function(){
+      msg.textContent = 'La caméra est refusée ou indisponible : utilisez « Choisir un fichier » pour envoyer votre photo.';
+      document.getElementById(slot==='avant' ? 'cFileAvant' : 'cFileApres').click();
+    });
 }
 function cCompareRender(){
-  var box = document.getElementById('cCompare'); if(!box) return;
+  var box = document.getElementById('cCompare');
   if(cPhotos.avant && cPhotos.apres){
-    box.innerHTML = '<div style="position:relative;margin-top:14px;border-radius:10px;overflow:hidden"><img src="'+cPhotos.avant+'" alt="Avant" style="width:100%;display:block"><img id="cCmpImg" src="'+cPhotos.apres+'" alt="Après" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 50%)"><span style="position:absolute;top:8px;left:10px;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px;font-size:.75rem">AVANT</span><span style="position:absolute;top:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px;font-size:.75rem">APRÈS</span></div><input id="cCmpRange" type="range" min="0" max="100" value="50" style="width:100%" aria-label="Comparer avant / après">';
-    document.getElementById('cCmpRange').addEventListener('input', function(){ document.getElementById('cCmpImg').style.clipPath = 'inset(0 0 0 '+this.value+'%)'; });
-  }
+    box.innerHTML = '<p class="mini" style="margin-bottom:6px"><strong>Comparez :</strong> faites glisser le curseur</p><div class="ba-compare"><img src="'+cPhotos.avant+'" alt="Avant travaux"><div class="ba-after" style="width:50%"><img src="'+cPhotos.apres+'" alt="Après travaux"></div><div class="ba-handle" style="left:50%"></div><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div>';
+    var range = box.querySelector('input[type=range]');
+    range.addEventListener('input', function(){
+      box.querySelector('.ba-after').style.width = range.value+'%';
+      box.querySelector('.ba-handle').style.left = range.value+'%';
+    });
+  } else box.innerHTML = '';
 }
-function cDevisText(){
-  var tot = cLinesData.reduce(function(s,l){ return s+l.total; },0);
-  var txt = 'MON DEVIS TRAVOSIA\n'
-    + 'Nom : '+(document.getElementById('cNom').value||'—')+'\n'
-    + 'Téléphone : '+(document.getElementById('cTel').value||'—')+'\n'
-    + 'Email : '+(document.getElementById('cEmail').value||'—')+'\n\n'
-    + cLinesData.map(function(l){ return '• '+l.nom+' — '+(l.surface?(''+l.surface).replace('.',',')+' m² · ':'')+'quantité '+l.qte+' · '+eur(l.total); }).join('\n')
-    + '\n\nVotre prix total : '+eur(Math.round(tot*100)/100)
-    + (cPhotos.avant?'\nPhoto AVANT jointe à ma demande sur le site.':'')+(cPhotos.apres?'\nPhoto APRÈS (résultat visé) jointe à ma demande sur le site.':'');
-  return txt;
+function cDemandeText(){
+  var L = parseFloat(document.getElementById('cLong').value)||0;
+  var H = parseFloat(document.getElementById('cHaut').value)||0;
+  var surf = Math.round(L*H*100)/100;
+  var lignes = ['DEMANDE DE DEVIS GRATUIT — TRAVOSIA', '',
+    'Nom : '+(document.getElementById('cNom').value||'—'),
+    'Téléphone : '+(document.getElementById('cTel').value||'—'),
+    'E-mail : '+(document.getElementById('cEmail').value||'—'), '',
+    'Pièce : '+L+' m × '+H+' m = '+(''+surf).replace('.',',')+' m²',
+    'Type de travaux : '+document.getElementById('cType').value,
+    'Projet : '+(document.getElementById('cDesc').value||'—'), '',
+    'Photos avant / après prises sur le site (à joindre à ce message si possible).'];
+  return lignes.join('\n');
 }
 (function(){
-  if(!document.getElementById('cProduit')) return;
-  cFillProducts(); cRender();
-  document.getElementById('cProduit').addEventListener('change', cSyncQty);
-  document.getElementById('cLong').addEventListener('input', cCalcSurface);
-  document.getElementById('cHaut').addEventListener('input', cCalcSurface);
-  document.getElementById('cAdd').addEventListener('click', function(){
-    var p = cProd(); if(!p) return;
-    var qte = Math.max(1, parseInt(document.getElementById('cQte').value,10)||1);
-    var unit = cUnitPrice(p.p);
-    cLinesData.push({ surface: parseFloat(document.getElementById('cSurface').value)||0, nom: p.n, qte: qte, unit: unit, total: Math.round(p.p*qte*1.5*100)/100 });
-    cRender();
-    document.getElementById('cMsg').textContent = '✓ Matériau ajouté à votre devis.';
-  });
-  cPhoto('cFileAvant','cPrevAvant','avant');
-  cPhoto('cFileApres','cPrevApres','apres');
+  document.getElementById('cFileAvant').addEventListener('change', function(){ cLirePhoto(this, 'avant'); });
+  document.getElementById('cFileApres').addEventListener('change', function(){ cLirePhoto(this, 'apres'); });
+  document.getElementById('cCamAvant').addEventListener('click', function(){ cOuvrirCamera('avant'); });
+  document.getElementById('cCamApres').addEventListener('click', function(){ cOuvrirCamera('apres'); });
+  function cCalc(){ var L=parseFloat(document.getElementById('cLong').value)||0, H=parseFloat(document.getElementById('cHaut').value)||0; document.getElementById('cSurface').value = (Math.round(L*H*100)/100)||''; }
+  document.getElementById('cLong').addEventListener('input', cCalc);
+  document.getElementById('cHaut').addEventListener('input', cCalc);
   document.getElementById('cSend').addEventListener('click', function(){
-    var msg = document.getElementById('cMsg');
-    if(!cLinesData.length){ msg.textContent = '⚠️ Ajoutez au moins un matériau pour composer votre devis.'; return; }
-    var subject = encodeURIComponent('Mon devis Travosia — '+(document.getElementById('cNom').value||'nouveau client'));
-    var body = encodeURIComponent(cDevisText()+'\n\nMerci de me recontacter pour valider ce devis ensemble.');
-    location.href = 'mailto:contact@travosia.fr?subject='+subject+'&body='+body;
-    msg.textContent = '✓ Votre messagerie s’ouvre avec votre devis déjà rempli, adressé à Travosia : il ne reste qu’à l’envoyer. Vous recevrez votre devis officiel en retour par e-mail.';
+    var nom = document.getElementById('cNom').value||'';
+    var sujet = encodeURIComponent('Demande de devis gratuit Travosia'+(nom?' — '+nom:''));
+    var corps = encodeURIComponent(cDemandeText());
+    window.location.href = 'mailto:contact@travosia.fr?subject='+sujet+'&body='+corps;
+    document.getElementById('cMsg').textContent = '✓ Votre messagerie s\u2019ouvre avec la demande déjà remplie : pensez à joindre vos photos avant / après, puis envoyez.';
   });
   document.getElementById('cCopy').addEventListener('click', function(){
-    var msg = document.getElementById('cMsg');
-    if(!cLinesData.length){ msg.textContent = '⚠️ Ajoutez au moins un matériau pour composer votre devis.'; return; }
-    var t = cDevisText();
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ msg.textContent = '✓ Devis copié — collez-le dans votre e-mail à contact@travosia.fr.'; }); }
-    else{ msg.textContent = t; }
+    var texte = cDemandeText();
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(texte).then(function(){ document.getElementById('cMsg').textContent = '✓ Demande copiée : collez-la dans votre messagerie et envoyez-la à contact@travosia.fr, avec vos photos.'; }); }
   });
 })();
 
-
-/* ---------- Générer l'après (client) : photo + matériaux -> image après ---------- */
+/* ---------- Générer l'après (client) : photo seule -> image après ---------- */
 var GEN_URL = 'https://gorrjoupdqofmrfolfaj.supabase.co/functions/v1/generer-apres';
 var GEN_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvcnJqb3VwZHFvZm1yZm9sZmFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2OTYyNzIsImV4cCI6MjExNDI3MjI3Mn0.hYmbwH8dJX4yXVOPSYFRXxCeHGORE7XL0AXzzFjCfrk';
 function reduireImage(source, maxDim){
@@ -1090,43 +1090,27 @@ function reduireImage(source, maxDim){
     img.src = source;
   });
 }
-function imageDistanteReduite(url){
-  return fetch(url).then(function(r){ if(!r.ok) throw new Error('img'); return r.blob(); })
-    .then(function(b){ return new Promise(function(res, rej){ var fr = new FileReader(); fr.onload = function(){ res(fr.result); }; fr.onerror = rej; fr.readAsDataURL(b); }); })
-    .then(function(dataUrl){ return reduireImage(dataUrl, 500); });
-}
 (function(){
   var btn = document.getElementById('cGen'); if(!btn) return;
   btn.addEventListener('click', function(){
     var msg = document.getElementById('cGenMsg');
-    if(!cPhotos.avant){ msg.textContent = '⚠️ Prenez d’abord la photo « avant » de votre pièce (étape 1).'; return; }
-    var surfMap = { murs:'mur', sol:'sol', plans:'plan' };
-    var refs = [], seen = {};
-    cLinesData.forEach(function(l){
-      var prod = null;
-      STICK.forEach(function(p){ if(p.n===l.nom) prod = p; });
-      if(prod && surfMap[prod.c] && !seen[surfMap[prod.c]]){ seen[surfMap[prod.c]] = 1; refs.push({ surface: surfMap[prod.c], nom: prod.n, img: prod.i }); }
-    });
-    if(!refs.length){ msg.textContent = '⚠️ Ajoutez au moins un matériau de mur, de sol ou de plan de travail (étape 2) pour générer l’après.'; return; }
+    if(!cPhotos.avant){ msg.textContent = '⚠️ Prenez d\u2019abord la photo « avant » de votre pièce (étape 1).'; return; }
     btn.disabled = true; btn.textContent = '⏳ Génération en cours… (environ 30 secondes)';
-    msg.textContent = 'Nous préparons le rendu de votre pièce avec vos matériaux…';
+    msg.textContent = 'Nous préparons le rendu de votre pièce rénovée…';
     reduireImage(cPhotos.avant, 500)
       .then(function(photoB64){
-        return Promise.all(refs.map(function(r){ return imageDistanteReduite(r.img).then(function(d){ return { surface: r.surface, nom: r.nom, data: d, type: 'image/jpeg' }; }); }))
-          .then(function(references){
-            return fetch(GEN_URL, { method: 'POST', headers: { 'Authorization': 'Bearer '+GEN_KEY, 'apikey': GEN_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ photo: { data: photoB64, type: 'image/jpeg' }, references: references, largeur: 1024, hauteur: 1024 }) });
-          });
+        return fetch(GEN_URL, { method: 'POST', headers: { 'Authorization': 'Bearer '+GEN_KEY, 'apikey': GEN_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ photo: { data: photoB64, type: 'image/jpeg' }, references: [], largeur: 1024, hauteur: 1024 }) });
       })
       .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
       .then(function(res){
-        if(!res.ok || !res.j.image){ throw new Error((res.j && res.j.erreur) || 'Le rendu n’a pas pu être produit, réessayez dans un moment.'); }
+        if(!res.ok || !res.j.image){ throw new Error((res.j && res.j.erreur) || 'Le rendu n\u2019a pas pu être produit, réessayez dans un moment.'); }
         cPhotos.apres = 'data:'+(res.j.type||'image/png')+';base64,'+res.j.image;
         document.getElementById('cPrevApres').innerHTML = '<img src="'+cPhotos.apres+'" alt="Votre pièce après travaux (rendu généré)" style="width:100%;border-radius:10px;display:block">';
         cCompareRender();
-        msg.textContent = '✓ Votre après est généré : comparez avec le curseur ci-dessus. Ce rendu est un aperçu d’inspiration, le devis officiel reste établi après visite.';
+        msg.textContent = '✓ Votre après est généré : comparez avec le curseur ci-dessus. Rendu d\u2019inspiration — le devis officiel, gratuit, est établi par l\u2019artisan après votre envoi.';
       })
       .catch(function(e){ msg.textContent = '⚠️ '+(e.message||'Le service de rendu est injoignable, réessayez dans un moment.'); })
-      .finally(function(){ btn.disabled = false; btn.textContent = '✨ Générer l’après de ma pièce'; });
+      .finally(function(){ btn.disabled = false; btn.textContent = '✨ Générer l\u2019après de ma pièce'; });
   });
 })();
 
