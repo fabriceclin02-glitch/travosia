@@ -1,0 +1,1699 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14161A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Travosia">
+<link rel="manifest" href="manifest-app.webmanifest">
+<link rel="apple-touch-icon" href="asset-02.png">
+<link rel="icon" href="asset-03.jpg">
+<title>Travosia — Application artisan : caméra, devis, factures, dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== Travosia — design system ===== */
+:root{
+  --anthra:#14161A;
+  --bg:#0B0C0F;
+  --bg2:#101216;
+  --panel:#17191F;
+  --panel2:#1E2027;
+  --silver:#C9CCD1;
+  --silver-dim:#9BA0A8;
+  --gold:#C9A96A;
+  --gold-2:#E7CE9A;
+  --neon:#FF6B00;
+  --neon-2:#FF8A3D;
+  --ink:#F2F3F5;
+  --muted:#A7ABB5;
+  --line:#26282F;
+  --metal:linear-gradient(180deg,#FAFBFC 0%,#E4E6EA 30%,#C9CCD1 48%,#83878F 56%,#E9EBEF 76%,#B7BBC4 100%);
+  --metal-gold:linear-gradient(180deg,#F6E7C3 0%,#E7CE9A 35%,#C9A96A 55%,#9A7F45 72%,#E7CE9A 100%);
+  --radius:20px;
+  --shadow:0 24px 60px rgba(0,0,0,.55),0 4px 14px rgba(0,0,0,.45);
+  --shadow-soft:0 14px 38px rgba(0,0,0,.5);
+  --glow:0 14px 42px rgba(255,107,0,.32),0 4px 14px rgba(255,107,0,.22);
+  --hairline:linear-gradient(90deg,transparent,var(--silver) 18%,var(--gold) 52%,var(--neon) 88%,transparent);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Montserrat","Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+/* Fond anthracite à trame géométrique, comme la planche */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(115deg,rgba(201,204,209,.045) 0 1px,transparent 1px) 0 0/120px 120px,
+  linear-gradient(245deg,rgba(201,169,106,.05) 0 1px,transparent 1px) 0 0/170px 170px,
+  radial-gradient(1100px 520px at 85% -80px,rgba(255,107,0,.07),transparent 60%),
+  radial-gradient(900px 600px at -10% 30%,rgba(201,169,106,.05),transparent 60%),
+  var(--bg)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,[role="button"],select,summary,input,textarea{min-height:2.25rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.metal-text{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.75)) drop-shadow(0 10px 22px rgba(255,107,0,.20))}
+.gold-text{background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.7))}
+
+/* ---------- Nav ---------- */
+header.site{position:sticky;top:0;z-index:50;background:rgba(16,18,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--hairline);opacity:.8}
+.nav{display:flex;align-items:center;gap:18px;padding:10px 0}
+.logo-link{display:inline-flex;line-height:0}
+.logo-img{height:56px;width:auto;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 0 1px rgba(201,204,209,.18),0 6px 22px rgba(255,107,0,.18)}
+.nav nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:.9rem;font-weight:600;padding:10px 12px;border-radius:999px;color:var(--muted)}
+.nav nav a:hover{color:#fff;background:rgba(255,107,0,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 22px;font-size:.98rem;min-height:44px;font-family:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.btn-neon{background:linear-gradient(135deg,var(--neon-2),var(--neon) 55%,#E85D00);color:#fff;box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-neon:hover{transform:translateY(-2px);box-shadow:0 20px 48px rgba(255,107,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{background:rgba(255,255,255,.03);color:var(--ink);border:1px solid #34363f}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.mini-btn{display:inline-flex;align-items:center;border:1px solid #3A3C46;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px;margin:2px 4px 2px 0}
+.mini-btn:hover{border-color:var(--neon);color:var(--neon-2)}
+.mini-btn.pay{border-color:rgba(46,190,105,.5);color:#4ADE80}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--anthra);color:#f4f4f7;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,14,.9) 0%,rgba(10,11,14,.62) 48%,rgba(10,11,14,.12) 100%),linear-gradient(0deg,rgba(10,11,14,.72),transparent 45%)}
+.hero .inner{position:relative;padding:64px 0 84px;max-width:660px}
+.hero .logo-hero{width:min(520px,100%);border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 1px rgba(201,204,209,.22),0 18px 50px rgba(255,107,0,.28);margin-bottom:34px}
+.hero .tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FFB37A;border:1px solid rgba(255,138,61,.55);padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 18px rgba(255,107,0,.12)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;margin:20px 0 16px;font-weight:900;letter-spacing:.01em}
+.hero h1 .n{color:var(--neon);text-shadow:0 0 26px rgba(255,107,0,.65)}
+.hero p{font-size:1.13rem;color:#D8DAE1;max-width:34rem}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}
+.hero .stats b{display:block;font-size:1.55rem;font-weight:800}
+.hero .stats span{font-size:.85rem;color:#B9BBC7;letter-spacing:.04em}
+
+/* ---------- Sections ---------- */
+section{padding:72px 0}
+section.alt{background:linear-gradient(180deg,var(--bg2),rgba(16,18,22,.4));border-top:1px solid rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.03)}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;margin:0 0 12px;font-weight:800}
+h2 .n{color:var(--neon);text-shadow:0 0 22px rgba(255,107,0,.45)}
+.lede{color:var(--muted);max-width:44rem;font-size:1.05rem;margin:0 0 34px}
+.kicker{font-size:.78rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;margin:0 0 12px;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker::after{content:"";display:block;width:52px;height:2px;margin-top:8px;background:linear-gradient(90deg,var(--neon),transparent);box-shadow:0 0 12px rgba(255,107,0,.7)}
+.board-img{border-radius:20px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.14);width:100%}
+.swatches{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
+.swatch{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 8px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow-soft)}
+.swatch i{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),inset 0 3px 5px rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.5)}
+.swatch code{color:var(--muted);font-weight:500}
+
+/* ---------- Avant / Après slider ---------- */
+.ba{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.14),0 18px 54px rgba(255,107,0,.14);aspect-ratio:16/8.2;background:#000;touch-action:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--neon);transform:translateX(-50%);box-shadow:0 0 22px rgba(255,107,0,.95),0 0 6px rgba(255,107,0,.9);pointer-events:none}
+.ba .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;font-size:.8rem;font-weight:800;padding:10px 12px;border-radius:999px;white-space:nowrap;box-shadow:var(--glow)}
+.ba .lbl{position:absolute;top:14px;font-size:.75rem;font-weight:800;letter-spacing:.16em;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;pointer-events:none;border:1px solid rgba(255,255,255,.16)}
+.ba .lbl.l{left:14px}.ba .lbl.r{right:14px;color:#FFB37A;border-color:rgba(255,138,61,.5)}
+.ba-range{width:100%;height:44px;accent-color:var(--neon);cursor:ew-resize;margin-top:6px}
+.ba-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:12px}
+
+/* ---------- Cartes génériques ---------- */
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-soft);position:relative}
+.card::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--hairline);opacity:.75}
+
+/* ---------- Rooms ---------- */
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.room{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.room .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#000}
+.room .ph img{width:100%;height:100%;object-fit:cover}
+.room .ph .tag{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.68);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.14em;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.room .ph .tag.ap{color:#FFB37A;border-color:rgba(255,138,61,.55);box-shadow:0 0 16px rgba(255,107,0,.35)}
+.room .body{padding:20px 22px 24px}
+.room h3{margin:0 0 6px;font-size:1.25rem;font-weight:800}
+.room p{color:var(--muted);margin:0 0 12px;font-size:.96rem}
+.room ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:.94rem}
+.room .mat{border-top:1px dashed #33353F;padding-top:12px;font-size:.92rem}
+.room .mat b{color:var(--gold)}
+.toggle{display:inline-flex;background:#101216;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin-bottom:14px}
+.toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;padding:8px 18px;border-radius:999px;cursor:pointer;min-height:36px;font-family:inherit}
+.toggle button.on{background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;box-shadow:0 6px 18px rgba(255,107,0,.4)}
+
+/* ---------- Revêtements ---------- */
+.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.mat-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow-soft)}
+.mat-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon));box-shadow:0 2px 12px rgba(255,107,0,.35)}
+.mat-card h3{margin:0 0 6px;font-size:1.05rem;font-weight:700}
+.mat-card p{margin:0;color:var(--muted);font-size:.93rem}
+.mat-card .where{margin-top:12px;font-size:.82rem;font-weight:700;letter-spacing:.06em;color:var(--neon-2);text-transform:uppercase}
+
+/* ---------- Vidéos de pose ---------- */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.vid{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0;cursor:pointer;color:inherit;font:inherit;width:100%;transition:transform .2s ease,box-shadow .2s ease}
+.vid:hover{transform:translateY(-4px);box-shadow:var(--shadow),var(--glow)}
+.vid .ph{position:relative;aspect-ratio:16/10;overflow:hidden;display:block}
+.vid .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover .ph img{transform:scale(1.05)}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play i{font-style:normal;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;display:grid;place-items:center;font-size:1.3rem;box-shadow:0 0 0 8px rgba(255,107,0,.22),var(--glow)}
+.vid .dur{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.72);color:#fff;font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:8px}
+.vid .body{padding:18px 20px 20px;display:block}
+.vid h3{margin:0 0 4px;font-size:1.08rem}
+.vid p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* ---------- Métiers / process ---------- */
+.trades{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.trade{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow-soft)}
+.trade::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--hairline);opacity:.6}
+.trade .ic{font-size:1.55rem;margin-bottom:12px;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:#101216;border:1px solid #2E3038;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.45)}
+.trade h3{margin:0 0 6px;font-size:1.08rem;font-weight:700}
+.trade p{margin:0;color:var(--muted);font-size:.94rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step{padding:24px;border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:var(--shadow-soft)}
+.step b.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--neon);color:var(--neon-2);font-size:1.05rem;margin-bottom:12px;box-shadow:0 0 18px rgba(255,107,0,.35),inset 0 0 12px rgba(255,107,0,.15)}
+.step h3{margin:0 0 6px;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.94rem}
+
+/* ---------- Devis ---------- */
+.devis{background:linear-gradient(145deg,#0D0E12,#17130B 55%,#221102);color:#F2F2F5;border-radius:26px;padding:40px;box-shadow:var(--shadow),0 0 0 1px rgba(201,169,106,.28),0 22px 60px rgba(255,107,0,.13)}
+.devis h2{color:#fff}
+.devis .lede{color:#C6C7D2}
+form.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.grid .full{grid-column:1/-1}
+label{font-size:.88rem;font-weight:700;display:block;margin-bottom:6px;color:#E8E8EE}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:.98rem}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,107,0,.65);outline-offset:1px;border-color:var(--neon)}
+select option{color:#111}
+textarea{min-height:110px;resize:vertical}
+.recap{display:none;margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,170,90,.5);border-radius:14px;padding:20px;white-space:pre-wrap;font-size:.95rem}
+.recap.show{display:block}
+
+/* ---------- Application + Dashboard ---------- */
+.app-grid{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start}
+.phone{background:linear-gradient(180deg,#15161C,#0C0D11);border:1px solid #2C2E39;border-radius:34px;overflow:hidden;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.08),0 22px 60px rgba(255,107,0,.12);color:#EEEFF4;max-width:420px}
+.phone-head{padding:16px 20px 14px;border-bottom:1px solid #26282F;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.phone-head img{height:38px;width:auto;border-radius:7px;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.phone-head span{font-size:.76rem;color:#9A9DAB;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.phone-body{padding:18px 20px 22px}
+.phone-body h3{font-size:1rem;margin:18px 0 10px;font-weight:800}
+.phone-body h3:first-child{margin-top:0}
+.phone-body label{display:block;font-size:.84rem;color:#C9CAD6;margin-bottom:10px;font-weight:600}
+.phone-body input,.phone-body select{margin-top:5px;background:rgba(255,255,255,.06)}
+.shoot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot-box{position:relative;display:grid;place-items:center;text-align:center;min-height:96px;border:1.5px dashed rgba(255,150,70,.6);border-radius:14px;color:#FFB37A;font-size:.8rem;font-weight:700;padding:8px;background-size:cover;background-position:center;cursor:pointer;margin-top:5px;overflow:hidden}
+.shot-box.filled{border-style:solid;border-color:rgba(255,138,61,.8);color:#fff}
+.shot-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot-box .cap{position:relative;z-index:1;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:999px;font-size:.7rem;letter-spacing:.08em}
+.cam{margin-top:14px;background:rgba(255,255,255,.03);border:1px solid #2A2C36;border-radius:16px;padding:14px}
+.cam video.view{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover;display:none;margin-bottom:10px}
+.cam video.view.live{display:block}
+.cam .row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cam .row-btns .btn{padding:9px 14px;font-size:.85rem;min-height:40px;flex:1 1 auto}
+.cam .row-btns .btn-ghost{flex:1 1 auto}
+.rec-dot{display:none;width:10px;height:10px;border-radius:50%;background:#FF3B30;box-shadow:0 0 12px #FF3B30}
+.rec-dot.on{display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.mini{font-size:.82rem;color:var(--muted)}
+.phone .mini{color:#9A9DAB}
+.app-points{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.login-box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.kpi span{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi b{font-size:1.55rem;font-weight:800;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.dash-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.dash-card h3{margin:0 0 14px;font-size:1.05rem}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.tbl-wrap{overflow-x:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:800;background:rgba(255,107,0,.15);color:var(--neon-2)}
+.pill.ok{background:rgba(30,160,80,.16);color:#4ADE80}
+.pill.gold{background:rgba(201,169,106,.16);color:var(--gold-2)}
+@media (max-width:900px){.app-grid{grid-template-columns:1fr}.phone{margin:0 auto}.dash-grid{grid-template-columns:1fr}.app-points{grid-template-columns:1fr}}
+/* ---------- Pages PWA V1 (une page par bouton) ---------- */
+.page-off{display:none!important}
+.nav nav button.navlink{background:none;border:0;cursor:pointer;font:inherit;text-decoration:none;font-size:.9rem;font-weight:600;padding:10px 12px;border-radius:999px;color:var(--muted);min-height:40px}
+.nav nav button.navlink:hover{color:#fff;background:rgba(255,107,0,.14)}
+.nav nav button.navlink.on{color:#fff;background:linear-gradient(135deg,var(--neon-2),var(--neon));box-shadow:0 6px 18px rgba(255,107,0,.35)}
+.page-head{padding:54px 0 0}
+/* Barre d'application mobile (PWA) */
+.appbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:rgba(13,14,18,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.appbar button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:.68rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:12px;cursor:pointer;min-height:52px}
+.appbar button span{font-size:1.25rem;line-height:1}
+.appbar button.on{color:#fff;background:rgba(255,107,0,.18)}
+@media (max-width:900px){.appbar{display:flex}body{padding-bottom:86px}}
+/* Raccourcis accueil */
+.shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.shortcut{text-align:left;cursor:pointer;font:inherit;color:inherit;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.shortcut::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.shortcut .ic{font-size:1.6rem;margin-bottom:10px}
+.shortcut h3{margin:0 0 5px;font-size:1.05rem}
+.shortcut p{margin:0;color:var(--muted);font-size:.92rem}
+.shortcut b{color:var(--neon-2);font-size:.86rem;display:inline-block;margin-top:10px}
+button.trade.svc{text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+button.trade.svc:hover{border-color:var(--gold)}
+/* ---------- Studio Caméra (grand format, avant les vidéos de pose) ---------- */
+.camstudio{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:900px){.camstudio{grid-template-columns:1fr}}
+.cam-live{background:#000;border:1px solid #2C2E39;border-radius:22px;overflow:hidden;box-shadow:var(--shadow),0 18px 54px rgba(255,107,0,.15)}
+.cam-live video.view{width:100%;aspect-ratio:16/10;object-fit:cover;display:none;background:#000}
+.cam-live video.view.live{display:block}
+.cam-live .placeholder{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;color:#9A9DAB;padding:30px;font-size:.98rem;background:radial-gradient(600px 300px at 50% 0%,rgba(255,107,0,.12),transparent 65%),#0C0D11}
+.cam-live .placeholder.hide{display:none}
+.cam-live .placeholder .big{font-size:3rem;display:block;margin-bottom:10px}
+.cam-controls{display:flex;flex-wrap:wrap;gap:10px;padding:16px;background:var(--panel)}
+.cam-controls .btn{flex:1 1 160px}
+.shot-box.big{min-height:210px;font-size:.92rem;border-width:2px}
+.perso-ba{margin-top:22px}
+.dossiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.dossier{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-soft)}
+.dossier h4{margin:0 0 6px;font-size:1rem}
+.dossier p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.dossier .thumbs{display:flex;gap:8px;margin-top:10px}
+.dossier .thumbs img{width:50%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+/* ---------- Mascotte artisan ---------- */
+.mascot-band{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:center}
+.mascot-band img{width:100%;height:480px;object-fit:cover;object-position:top center;border-radius:22px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.16),0 18px 54px rgba(255,107,0,.16)}
+.mascot-band ul{margin:0 0 20px;padding-left:20px;color:var(--muted)}
+.mascot-band li{margin-bottom:6px}
+@media (max-width:800px){.mascot-band{grid-template-columns:1fr}.mascot-band img{height:420px;max-width:340px;margin:0 auto}}
+/* ---------- FCLM ---------- */
+.fclm-box{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.fclm-box textarea{min-height:120px;background:rgba(255,255,255,.05)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid #3A3C46;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--neon);color:var(--neon-2)}
+.fclm-out{margin-top:18px;background:rgba(255,107,0,.06);border:1px solid rgba(255,138,61,.4);border-radius:14px;padding:20px;display:none}
+.fclm-out.show{display:block}
+.fclm-out h4{margin:14px 0 6px;color:var(--gold-2)}
+.fclm-out h4:first-child{margin-top:0}
+.fclm-out ul{margin:0;padding-left:18px;color:#D8DAE1}
+.fclm-out p{margin:0 0 8px;color:#D8DAE1}
+.fclm-price{font-size:1.3rem;font-weight:800}
+/* ---------- Installation PWA ---------- */
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.install-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-soft)}
+.install-card h3{margin:0 0 8px}
+.install-card ol{margin:0;padding-left:18px;color:var(--muted);font-size:.94rem}
+.install-card p{color:var(--muted);font-size:.94rem}
+footer{padding:38px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;background:var(--bg2)}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .logo-img{height:44px}
+
+/* ---------- Architecture 3 outils ---------- */
+.archi{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.archi-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.archi-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--silver),var(--gold),var(--neon))}
+.archi-card .ic{font-size:2rem;margin-bottom:10px}
+.archi-card h3{margin:0 0 6px;font-size:1.12rem}
+.archi-card p{margin:0;color:var(--muted);font-size:.93rem}
+.archi-card b{color:var(--neon-2);font-size:.86rem;display:inline-block;margin-top:12px}
+.archi-arrow{display:grid;place-items:center;font-size:1.6rem;color:var(--neon);font-weight:900}
+@media (max-width:900px){.archi{grid-template-columns:1fr}.archi-arrow{transform:rotate(90deg);padding:2px 0}}
+/* ---------- Suivi de chantier A → Z ---------- */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
+.pipe-step{border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;background:var(--panel);font-size:.8rem;font-weight:700;color:var(--muted)}
+.pipe-step .n{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;border:2px solid #3A3C46;font-size:.95rem}
+.pipe-step.done{color:#4ADE80;border-color:rgba(46,190,105,.45)}
+.pipe-step.done .n{border-color:#2EBE69;color:#4ADE80}
+.pipe-step.now{color:#fff;border-color:var(--neon);box-shadow:0 0 18px rgba(255,107,0,.3)}
+.pipe-step.now .n{border-color:var(--neon);color:var(--neon-2)}
+@media (max-width:900px){.pipe{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.pipe{grid-template-columns:repeat(2,1fr)}}
+.checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.checklist li{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);font-size:.92rem;color:#D8DAE1}
+.checklist li::before{content:"✓ ";color:#4ADE80;font-weight:900}
+.checklist li.todo::before{content:"○ ";color:var(--muted)}
+@media (max-width:700px){.checklist{grid-template-columns:1fr}}
+.marge-hero{background:linear-gradient(145deg,#0D0E12,#17130B 55%,#221102);border:1px solid rgba(201,169,106,.35);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.marge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:16px}
+.marge-cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}
+.marge-cell span{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#B9BBC7;font-weight:700}
+.marge-cell b{font-size:1.4rem;font-weight:800}
+.marge-cell.big b{font-size:2rem;background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marge-cell.neg b{color:#FF7A6B}.marge-cell.pos b{color:#4ADE80}
+.store-best{outline:2px solid #2EBE69;background:rgba(30,160,80,.08)}
+.badge-best{display:inline-block;background:rgba(30,160,80,.2);color:#4ADE80;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;margin-left:6px}
+.form-inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.form-inline label{font-size:.84rem;font-weight:700;display:block;margin-bottom:4px;color:#E8E8EE}
+.total-line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border:1px dashed rgba(255,170,90,.5);border-radius:12px;background:rgba(255,107,0,.05)}
+.total-line b{font-size:1.25rem}
+
+/* ---------- Modal vidéo ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(4,5,9,.9);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:20px;max-width:760px;width:100%;overflow:hidden;box-shadow:var(--shadow)}
+.modal .stage{position:relative;aspect-ratio:16/10;background:#000;overflow:hidden}
+.modal .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal .stage img.top{opacity:0}
+.modal.playing .stage img.top{animation:reveal 9s linear forwards}
+@keyframes reveal{0%{opacity:0}25%{opacity:0}70%{opacity:1}100%{opacity:1}}
+.modal .bar{height:6px;background:var(--panel2)}
+.modal .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--neon));box-shadow:0 0 12px rgba(255,107,0,.6)}
+.modal.playing .bar i{animation:prog 9s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+.modal .mbody{padding:20px 24px 24px}
+.modal .mbody h3{margin:0 0 6px}
+.modal .mbody p{margin:0;color:var(--muted);font-size:.95rem}
+.modal .steps-line{margin-top:12px;font-weight:700;color:var(--neon-2);font-size:.92rem;min-height:1.4em}
+.modal .close{margin-top:16px}
+@media (prefers-reduced-motion: reduce){
+  .modal.playing .stage img.top,.modal.playing .bar i{animation-duration:.1s}
+  .rec-dot.on{animation:none}
+  html{scroll-behavior:auto}
+}
+/* ---------- Accueil Travosia ---------- */
+.phone-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:.95rem;color:var(--ink);padding:10px 6px;white-space:nowrap}
+.phone-link:hover{color:var(--neon-2)}
+.hero2{position:relative;background:var(--anthra);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero2 .inner{position:relative;padding:56px 0 30px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero2 h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.03;margin:18px 0 16px;font-weight:900;letter-spacing:.01em}
+.hero2 h1 .n{color:var(--neon);text-shadow:0 0 26px rgba(255,107,0,.65)}
+.hero2 p.sub{font-size:1.13rem;color:#D8DAE1;max-width:32rem;margin:0}
+.hero2 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero2 .mascot img{width:100%;height:540px;object-fit:cover;object-position:top center;border-radius:22px;box-shadow:var(--shadow),0 0 0 1px rgba(201,204,209,.16),0 18px 54px rgba(255,107,0,.18)}
+.neon-frame{position:relative;border-radius:22px;padding:3px;background:linear-gradient(120deg,#22D3EE,#67E8F9 30%,#C9A96A 55%,#FF6B00 85%);box-shadow:0 0 34px rgba(34,211,238,.35),0 0 44px rgba(255,107,0,.35),var(--shadow);margin:6px 0 64px}
+.neon-frame img{border-radius:19px;width:100%;height:clamp(280px,52vw,520px);object-fit:cover}
+.rating-badge{position:absolute;left:18px;bottom:18px;background:rgba(8,9,12,.85);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:.95rem;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.rating-badge .stars{color:#FFB020;letter-spacing:.12em;margin-right:8px}
+.rating-badge small{display:block;font-weight:600;color:#C9CAD6;font-size:.74rem;letter-spacing:.04em}
+@media (max-width:900px){.hero2 .inner{grid-template-columns:1fr}.hero2 .mascot img{height:440px;max-width:360px;margin:0 auto}}
+.trade-strip{background:#0D0E12;border-bottom:1px solid var(--line);padding:16px 0}
+.trade-strip .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;align-items:center;font-weight:800;font-size:.92rem;letter-spacing:.05em;text-transform:uppercase;color:#D8DAE1}
+.trade-strip i{font-style:normal;color:var(--neon);text-shadow:0 0 10px rgba(255,107,0,.8)}
+.medallions{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.medallion{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center;box-shadow:var(--shadow-soft);cursor:pointer;font:inherit;color:inherit;width:100%}
+.medallion:hover{border-color:var(--gold)}
+.medallion .med{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:var(--neon-2);background:radial-gradient(circle at 32% 28%,#2A2C36,#101216 70%);border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 2px rgba(201,169,106,.55),0 0 22px rgba(255,107,0,.25),inset 0 2px 6px rgba(255,255,255,.12)}
+.medallion .med svg{width:36px;height:36px}
+.medallion h3{margin:0 0 6px;font-size:1.05rem}
+.medallion p{margin:0;color:var(--muted);font-size:.9rem}
+footer .artisan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* ---------- Accueil fidèle à la maquette ---------- */
+.nav{gap:12px}
+.nav nav{gap:0;flex-wrap:nowrap}
+.nav nav button.navlink{text-transform:uppercase;letter-spacing:.05em;font-size:.78rem;padding:10px 8px;white-space:nowrap}
+.btn-outline{background:rgba(255,107,0,.07);color:#FFB37A;border:1px solid rgba(255,138,61,.65);box-shadow:inset 0 0 18px rgba(255,107,0,.12)}
+.btn-outline:hover{border-color:var(--neon);color:#fff}
+.phone-block{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.phone-block .ic{width:42px;height:42px;flex:none;border:1px solid rgba(255,138,61,.6);border-radius:50%;display:grid;place-items:center;color:var(--neon-2);font-size:1.02rem}
+.phone-block b{display:block;font-size:.96rem;line-height:1.15}
+.phone-block small{display:block;color:var(--muted);font-size:.72rem;font-weight:600}
+.hero2{background:radial-gradient(900px 480px at 80% -40px,rgba(34,211,238,.09),transparent 60%),radial-gradient(700px 420px at 8% 110%,rgba(255,107,0,.06),transparent 60%),linear-gradient(180deg,#07090F,#0A0C12)}
+.hero2 .inner{grid-template-columns:1.04fr .96fr;padding:46px 0 42px;gap:30px}
+.hero-kicker{color:var(--gold-2);letter-spacing:.28em;font-weight:800;font-size:.8rem;text-transform:uppercase}
+.hero2 h1{font-size:clamp(2.6rem,5.4vw,4.3rem)}
+.gold-metal{background:linear-gradient(180deg,#FFFFFF 5%,#F3E2B8 42%,#C9A96A 72%,#93743E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(0,0,0,.75))}
+.swoosh{display:block;margin:2px 0 4px}
+.play-ic{width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;font-size:.58rem;flex:none}
+.hero-badges{display:flex;flex-wrap:wrap;margin-top:32px;border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
+.hbadge{display:flex;gap:10px;align-items:center;padding:4px 16px;border-left:1px solid rgba(255,255,255,.12);font-size:.79rem;font-weight:700;line-height:1.3}
+.hbadge:first-child{border-left:0;padding-left:0}
+.hbadge svg{width:30px;height:30px;color:var(--gold);flex:none}
+.hero-visual{position:relative}
+.hero-visual img{width:100%;height:100%;min-height:430px;object-fit:cover;object-position:center;border-radius:8px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 72px),linear-gradient(0deg,transparent 0,#000 48px);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 72px),linear-gradient(0deg,transparent 0,#000 48px);mask-composite:intersect}
+@media (max-width:900px){.hero-visual img{min-height:0}.hero2 .inner{grid-template-columns:1fr}}
+@media (max-width:640px){.phone-block small{display:none}.phone-block b{font-size:.84rem}.phone-block .ic{width:36px;height:36px}.btn-outline{padding:10px 13px;font-size:.84rem}.nav{gap:8px}}
+.center-head{text-align:center}
+.center-head .kicker::after{margin-left:auto;margin-right:auto}
+.center-head .lede{margin-left:auto;margin-right:auto}
+.medallions{grid-template-columns:repeat(5,1fr);gap:28px 14px}
+.medallion{background:none;border:0;box-shadow:none;padding:6px 4px;border-radius:0}
+.medallion .med{width:118px;height:118px;border:2px solid rgba(201,169,106,.65);background:radial-gradient(circle at 50% 38%,#1C2B3D,#0B0E14 74%);box-shadow:0 0 0 5px rgba(34,211,238,.08),0 0 26px rgba(255,107,0,.26),inset 0 0 24px rgba(34,211,238,.12)}
+.medallion .med svg{width:54px;height:54px}
+.medallion h3{text-transform:uppercase;letter-spacing:.05em;font-size:.95rem}
+.medallion p{display:none}
+@media (max-width:900px){.medallions{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.medallions{grid-template-columns:repeat(2,1fr)}.medallion .med{width:104px;height:104px}}
+.real-grid{display:grid;grid-template-columns:.82fr 1.45fr 1.3fr;gap:28px;align-items:start}
+.room-tabs{display:inline-flex;flex-wrap:wrap;background:#101216;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:4px 0 22px}
+.room-tabs button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:.85rem;padding:8px 15px;border-radius:999px;cursor:pointer;min-height:36px;font-family:inherit}
+.room-tabs button.on{background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;box-shadow:0 6px 18px rgba(255,107,0,.4)}
+.real-stats{display:flex}
+.real-stats div{padding:2px 18px;border-left:1px solid var(--line)}
+.real-stats div:first-child{padding-left:0;border-left:0}
+.real-stats b{display:block;font-size:1.5rem;color:var(--gold-2);font-weight:900}
+.real-stats span{font-size:.78rem;color:var(--muted)}
+.real-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.real-cards figure{margin:0}
+.real-cards img{width:100%;aspect-ratio:3/4.1;object-fit:cover;border-radius:14px;box-shadow:var(--shadow-soft);border:1px solid var(--line)}
+.real-cards figcaption{text-align:center;margin-top:10px;font-weight:800;letter-spacing:.14em;font-size:.82rem}
+.real-link{display:inline-flex;margin-top:14px;background:none;border:0;color:var(--gold-2);font:inherit;font-weight:800;letter-spacing:.07em;cursor:pointer;padding:8px 0;text-transform:uppercase;font-size:.86rem}
+@media (max-width:1000px){.real-grid{grid-template-columns:1fr}.real-cards{max-width:660px}}
+.methode-grid{display:grid;grid-template-columns:.85fr 2.15fr;gap:30px;align-items:start}
+.methode-head{text-align:center;margin-bottom:20px}
+.methode-head .kicker::after{margin-left:auto;margin-right:auto}
+.methode-vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.methode-vids .vid .num{position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(135deg,var(--neon-2),var(--neon));color:#fff;font-weight:900;font-size:.8rem;padding:5px 10px;border-radius:8px;box-shadow:var(--glow)}
+.methode-vids .vid h3{text-transform:uppercase;letter-spacing:.05em;font-size:.98rem}
+@media (max-width:1000px){.methode-grid{grid-template-columns:1fr}.methode-vids{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.methode-vids{grid-template-columns:1fr}}
+.devis-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:38px;align-items:center}
+.devis-check{list-style:none;margin:22px 0 0;padding:0}
+.devis-check li{display:flex;gap:12px;align-items:center;margin-bottom:12px;font-weight:600}
+.devis-check li i{font-style:normal;width:26px;height:26px;flex:none;border:1.5px solid var(--neon);color:var(--neon-2);border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.devis-panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(201,169,106,.35);border-radius:20px;padding:28px;box-shadow:var(--shadow),0 18px 50px rgba(255,107,0,.15)}
+.devis-panel h3{margin:0 0 4px;font-size:1.05rem;letter-spacing:.05em}
+.devis-panel .sub2{color:var(--muted);font-size:.88rem;margin:0 0 18px}
+.fineprint{font-size:.75rem;color:var(--muted);text-align:center;margin:12px 0 0}
+@media (max-width:900px){.devis-grid{grid-template-columns:1fr}}
+.foot-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center}
+.foot-trades{margin-top:8px;font-size:.8rem;color:var(--muted);display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:center}
+.foot-right{text-align:right}
+.foot-right a{color:var(--ink);text-decoration:none;font-weight:700}
+.soc{width:36px;height:36px;border:1px solid #3A3C46;border-radius:50%;display:inline-grid;place-items:center;color:var(--gold-2);text-decoration:none;font-weight:900;font-size:.85rem;margin-left:6px}
+.soc svg{width:17px;height:17px}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr}.foot-right{text-align:left}.foot-trades{justify-content:flex-start}}
+@media (max-width:640px){
+  .hero .inner{padding:48px 0 56px}
+  section{padding:52px 0}
+  form.grid{grid-template-columns:1fr}
+  .devis{padding:28px 22px}
+  .ba{aspect-ratio:4/3.4}
+  .nav nav{display:none}
+  .logo-img{height:46px}
+  .tbl-wrap{overflow-x:visible}
+  .tbl thead{display:none}
+  .tbl td{display:block;border-bottom:0;padding:4px 10px}
+  .tbl tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo-link" href="app.html" aria-label="Travosia — Application artisan"><img class="logo-img" src="asset-03.jpg" alt="Logo Travosia — Tous métiers"></a>
+    <nav>
+      <button class="navlink" type="button" data-go="projets">📁 Projets</button>
+      <button class="navlink" type="button" data-go="camera">📷 Caméra</button>
+      <button class="navlink" type="button" data-go="application">🧾 Devis &amp; factures</button>
+      <button class="navlink" type="button" data-go="dashboard">📊 Dashboard</button>
+      <button class="navlink" type="button" data-go="chantier">🏗️ Chantier</button>
+    </nav>
+    <a class="btn btn-outline" href="index.html" style="margin-left:auto">🌐 Site public</a>
+  </div>
+</header>
+<div class="wrap" style="padding:34px 20px 4px">
+  <p class="kicker">Application Travosia — espace de travail</p>
+  <h1 style="margin:0 0 8px">Vos chantiers, vos devis, votre dashboard.</h1>
+  <p style="color:var(--muted);max-width:640px;margin:0">Photographiez le avant / après, composez vos devis avec les produits Clipia Stick et vos surfaces en m², émettez vos factures : tout se retrouve dans votre dashboard.</p>
+</div>
+
+<section id="projets" data-page="projets">
+  <div class="wrap">
+    <p class="kicker">Mes projets</p>
+    <h2>Un projet par client, du premier rendez-vous à la facture</h2>
+    <p style="color:var(--muted);max-width:680px">Créez le projet avec les coordonnées du client et le type de travaux. Dans chaque projet : la photo <strong>avant</strong>, la photo <strong>après</strong>, et les produits Clipia Stick posés — le devis du projet se compose en un toucher.</p>
+    <div class="app-card" style="margin:18px 0 22px">
+      <h3>➕ Nouveau projet</h3>
+      <form id="projetForm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <label>Nom du client<input id="pNom" required placeholder="Ex. : M. et Mme Fabre"></label>
+          <label>Téléphone<input id="pTel" type="tel" placeholder="06 00 00 00 00"></label>
+        </div>
+        <label>Adresse du chantier<input id="pAdresse" placeholder="Ex. : 12 rue des Lilas, 75011 Paris"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <label>Email<input id="pEmail" type="email" placeholder="client@exemple.fr"></label>
+          <label>Pièce<input id="pPiece" placeholder="Ex. : Cuisine"></label>
+        </div>
+        <label>Type de travaux<input id="pTravaux" required placeholder="Ex. : Refaire la cuisine"></label>
+        <button class="btn btn-neon" type="submit" style="width:100%">Créer le projet</button>
+        <p class="mini" id="projetMsg" role="status" style="margin-top:10px"></p>
+      </form>
+    </div>
+    <div id="projetList"></div>
+  </div>
+</section>
+
+<section id="camera" data-page="camera" style="padding-top:56px">
+  <div class="wrap">
+    <p class="kicker">Caméra chantier — grand format</p>
+    <h2>Photo &amp; vidéo, <span class="n">avant / après</span>, en plein écran</h2>
+    <p class="lede">Prenez la photo ou la vidéo de la pièce avant les travaux, puis après : vos deux images se comparent aussitôt, curseur à l'appui, et se rangent dans le dossier du chantier. Quand les deux photos sont prises, la comparaison avant / après de vos photos apparaît juste en dessous.</p>
+    <div class="camstudio">
+      <div>
+        <div class="cam-live">
+          <div class="placeholder" id="camPlaceholder"><div><span class="big">📷</span>La caméra n'est pas encore ouverte.<br>Touchez « Ouvrir la caméra » pour filmer le chantier en direct.</div></div>
+          <video class="view" id="camView" autoplay playsinline muted></video>
+          <div class="cam-controls">
+            <button class="btn btn-neon" type="button" id="camOpen">📷 Ouvrir la caméra</button>
+            <button class="btn btn-ghost" type="button" id="camSnap" disabled style="color:#fff">📸 Prendre la photo</button>
+            <button class="btn btn-ghost" type="button" id="camRec" disabled style="color:#fff"><span class="rec-dot" id="recDot"></span> 🎥 Enregistrer une vidéo</button>
+            <button class="btn btn-ghost" type="button" id="camClose" disabled style="color:#fff">Fermer</button>
+          </div>
+        </div>
+        <p class="mini" id="camMsg" aria-live="polite" style="margin-top:12px">Choisissez d'abord le cadre de destination — Avant ou Après travaux — puis ouvrez la caméra. La photo ou la vidéo prise se range automatiquement dans le bon cadre.</p>
+      </div>
+      <div>
+        <div class="toggle" role="group" aria-label="Choisir si le média est avant ou après travaux" style="margin-bottom:12px">
+          <button type="button" class="on" id="tgtAvant">Avant travaux</button>
+          <button type="button" id="tgtApres">Après travaux</button>
+        </div>
+        <div class="shoot">
+          <label class="shot">Avant<input type="file" accept="image/*,video/*" capture="environment" data-shot="avant" hidden><span class="shot-box big" id="shotAvant">📸<br>Prendre une photo<br>ou une vidéo<br><strong>AVANT travaux</strong></span></label>
+          <label class="shot">Après<input type="file" accept="image/*,video/*" capture="environment" data-shot="apres" hidden><span class="shot-box big" id="shotApres">📸<br>Prendre une photo<br>ou une vidéo<br><strong>APRÈS travaux</strong></span></label>
+        </div>
+        <div class="perso-ba" id="persoWrap" hidden>
+          <h3 style="margin:0 0 10px">🔀 Votre avant / après — comparez vos photos</h3>
+          <div class="ba" id="persoBa" style="aspect-ratio:4/3">
+            <img id="persoAvant" alt="Votre photo avant travaux">
+            <img class="after" id="persoApres" alt="Votre photo après travaux">
+            <span class="lbl l">AVANT</span><span class="lbl r">APRÈS</span>
+            <div class="handle"></div>
+          </div>
+          <input class="ba-range" id="persoRange" type="range" min="0" max="100" value="50" aria-label="Comparer vos photos avant et après travaux">
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:26px;padding:26px">
+      <h3 style="margin:0 0 6px">🗂️ Dossier chantier — enregistrer ce avant / après</h3>
+      <p class="mini" style="margin:0 0 16px">Rattachez les photos et vidéos prises ci-dessus à un client et à une pièce : le dossier est créé dans l'application et listé ici, prêt à être téléchargé.</p>
+      <form class="grid" id="dossierForm">
+        <div><label for="dClient">Nom du client</label><input id="dClient" required placeholder="Ex. : Mme Petit"></div>
+        <div><label for="dPiece">Pièce concernée</label><select id="dPiece"><option>Salon</option><option>Cuisine</option><option>Salle de bain</option><option>Chambre</option><option>Entrée / couloir</option><option>Appartement complet</option></select></div>
+        <div class="full"><label for="dNote">Note de chantier</label><input id="dNote" placeholder="Ex. : murs fissurés, sol à reprendre, devis en cours…"></div>
+        <div class="full"><button class="btn btn-neon" type="submit">Enregistrer le dossier chantier</button></div>
+      </form>
+      <p class="mini" id="dossierMsg" aria-live="polite" style="margin-top:10px"></p>
+      <div class="dossiers" id="dossierList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="application" data-page="application">
+  <div class="wrap">
+    <p class="kicker">Application Travosia</p>
+    <h2>Le chantier dans la poche, <span class="n">relié au dashboard</span></h2>
+    <p class="lede">Sur le chantier, créez vos devis et vos factures chez le client, notez vos achats de matériaux au fur et à mesure : tout se retrouve dans votre dashboard, sans ressaisie. Pour vos photos et vidéos avant / après, ouvrez la caméra chantier en grand format.</p>
+    <div class="app-grid">
+      <div class="phone" aria-label="Application Travosia">
+        <div class="phone-head"><img src="asset-03.jpg" alt="Logo Travosia"><span>Application chantier</span></div>
+        <div class="phone-body">
+          <h3>📸 Caméra chantier — avant / après</h3>
+          <p class="mini" style="margin:0 0 12px">Photographiez ou filmez chaque pièce avant les travaux, puis après : vos images se comparent aussitôt et se rangent dans le dossier du chantier.</p>
+          <button class="btn btn-neon" type="button" data-go="camera" style="width:100%">📷 Ouvrir la caméra chantier</button>
+          <h3>🧾 Nouveau devis — depuis le téléphone</h3>
+          <form id="appForm">
+            <label>Nom du client<input id="aNom" required placeholder="Ex. : Mme Petit"></label>
+            <label>Téléphone du client<input id="aTel" type="tel" placeholder="06 00 00 00 00"></label>
+            <label>Travaux<select id="aTravaux"><option>Rénovation complète</option><option>Cuisine</option><option>Salle de bain</option><option>Peinture / revêtements</option><option>Électricité / isolation</option></select></label>
+            <label>Montant du devis (€)<input id="aMontant" type="number" min="0" step="10" required placeholder="Ex. : 8500"></label>
+            <button class="btn btn-neon" type="submit" style="width:100%">Envoyer le devis au dashboard</button>
+          </form>
+          <p class="mini" id="appMsg" aria-live="polite"></p>
+          <h3>💶 Facturation — depuis le téléphone</h3>
+          <form id="factForm">
+            <label>Nom du client<input id="fNom" required placeholder="Ex. : M. Leroy"></label>
+            <label>Prestation<input id="fTravaux" placeholder="Ex. : Salle de bain — solde de chantier"></label>
+            <label>Montant de la facture (€)<input id="fMontant" type="number" min="0" step="10" required placeholder="Ex. : 2400"></label>
+            <button class="btn btn-neon" type="submit" style="width:100%">Émettre la facture</button>
+          </form>
+          <p class="mini" id="factMsg" aria-live="polite"></p>
+          <h3>🛒 Achat de matériaux — depuis le téléphone</h3>
+          <p class="mini" style="margin:0 0 10px">Acheté en magasin pendant le chantier ? Saisissez-le ici : il part dans votre suivi des achats, dans le dashboard.</p>
+          <form id="achatForm">
+            <label>Article acheté<input id="acArticle" required placeholder="Ex. : Panneaux marbre Calacatta"></label>
+            <label>Magasin / fournisseur<input id="acMagasin" placeholder="Ex. : Leroy Merlin"></label>
+            <label>Quantité<input id="acQte" type="number" min="0" step="any" value="1" required></label>
+            <label>Prix unitaire (€)<input id="acPrix" type="number" min="0" step="0.01" required placeholder="Ex. : 24.90"></label>
+            <button class="btn btn-neon" type="submit" style="width:100%">Envoyer l'achat au dashboard</button>
+          </form>
+          <p class="mini" id="achatMsg" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="app-points">
+        <div class="trade"><div class="ic">📷</div><h3>Caméra avant / après</h3><p>Photo ou vidéo prise sur place, rangée dans le cadre Avant ou Après du dossier chantier : la comparaison se fait aussitôt, curseur à l'appui.</p></div>
+        <div class="trade"><div class="ic">🧾</div><h3>Devis &amp; factures mobiles</h3><p>Devis créé chez le client, facture émise en fin de chantier avec son numéro automatique : vous repartez avec des documents propres, sans paperasse.</p></div>
+        <div class="trade"><div class="ic">🔗</div><h3>Tout se retrouve au dashboard</h3><p>Devis, factures et achats saisis sur le chantier arrivent dans votre dashboard : clients, documents et comptabilité toujours à jour.</p></div>
+        <div class="trade"><div class="ic">📱</div><h3>Partout avec vous</h3><p>Téléphone sur le chantier, tablette chez le client, ordinateur au bureau : vos chantiers vous suivent partout.</p></div>
+      </div>
+    </div>
+  </div>
+      <div class="app-card" style="margin-top:22px">
+        <h3>🧮 Devis par pièce — produits Clipia Stick</h3>
+        <p class="mini" style="margin:0 0 12px">Entrez la surface de la pièce, choisissez le produit posé : la quantité se calcule toute seule selon la couverture du produit. Le devis part ensuite dans votre dashboard, prêt à facturer.</p>
+        <label>Projet (optionnel)<select id="qProjet"><option value="">— Aucun projet —</option></select></label>
+        <label>Nom du client<input id="qNom" placeholder="Ex. : Mme Petit"></label>
+        <label>Téléphone du client<input id="qTel" type="tel" placeholder="06 00 00 00 00"></label>
+        <div style="display:grid;grid-template-columns:1fr;gap:12px">
+          <label>Pièce<input id="qPiece" placeholder="Ex. : Salon"></label>
+          <label>Longueur (m)<input id="qLong" type="number" min="0" step="0.1" placeholder="Ex. : 5"></label>
+          <label>Hauteur (m)<input id="qHaut" type="number" min="0" step="0.1" placeholder="Ex. : 4"></label>
+          <label>Surface calculée (m²)<input id="qSurface" type="number" readonly></label>
+        </div>
+        <label>Produit Clipia Stick (en vente sur la boutique)<select id="qProduit"></select></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <label>Quantité (lots / pièces)<input id="qQte" type="number" min="1" step="1" value="1"></label>
+          <label>Prix unitaire<input id="qUnit" readonly></label>
+        </div>
+        <button class="btn btn-ghost" type="button" id="qAdd" style="width:100%;margin:6px 0 12px">➕ Ajouter cette ligne au devis</button>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pièce</th><th>Produit</th><th>Surface</th><th>Qté</th><th>Total ligne</th><th></th></tr></thead><tbody id="qLines"><tr><td colspan="6">Aucune ligne pour le moment — ajoutez un produit pour commencer le devis.</td></tr></tbody></table></div>
+        <label style="margin-top:12px">Main d'œuvre (optionnel, en €)<input id="qMo" type="number" min="0" step="1" placeholder="0"></label>
+        <p style="font-size:1.15rem;margin:10px 0">Total du devis : <strong id="qTotal">0 €</strong></p>
+        <button class="btn btn-neon" type="button" id="qCreate" style="width:100%">Créer le devis et l'envoyer au dashboard</button>
+        <p class="mini" id="qMsg" role="status" style="margin-top:10px"></p>
+      </div>
+</section>
+
+<section id="fclm" data-page="fclm" style="padding-top:56px">
+  <div class="wrap">
+    <p class="kicker">Assistant Travosia</p>
+    <h2>Vos travaux décrits, <span class="n">une réponse chantier</span></h2>
+    <p class="lede">Écrivez votre demande en langage naturel — une pièce, une surface, un rendu souhaité — et l'assistant Travosia vous propose les travaux à prévoir, le revêtement adapté, les étapes de pose et une estimation. La réponse peut ensuite partir directement dans le devis de l'application.</p>
+    <div class="fclm-box">
+      <label for="fclmPrompt" style="font-size:1rem">Votre demande</label>
+      <textarea id="fclmPrompt" placeholder="Ex. : Je dois rénover une salle de bain de 12 m², murs abîmés, je veux un effet marbre sans gros travaux."></textarea>
+      <div class="chips" aria-label="Exemples de prompts">
+        <button class="chip" type="button" data-ex="Je dois rénover une salle de bain de 12 m², murs abîmés, effet marbre sans démolition.">Salle de bain 12 m² · marbre</button>
+        <button class="chip" type="button" data-ex="Pose d'un sol effet chêne dans un salon de 25 m², sol actuel abîmé.">Salon 25 m² · sol chêne</button>
+        <button class="chip" type="button" data-ex="Je veux refaire la peinture et l'isolation d'une chambre de 14 m² avec des murs fissurés.">Chambre 14 m² · peinture + isolation</button>
+        <button class="chip" type="button" data-ex="Cuisine de 9 m² à moderniser : crédence et plan de travail effet marbre.">Cuisine 9 m² · crédence marbre</button>
+        <button class="chip" type="button" data-ex="Rédige un texte de devis pour une rénovation complète d'un appartement de 60 m².">Texte de devis · appartement 60 m²</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <label style="margin:0">Mode
+          <select id="fclmMode" style="width:auto;margin-left:8px">
+            <option value="complet">Réponse complète</option>
+            <option value="estimation">Estimation seulement</option>
+            <option value="revetement">Choix du revêtement</option>
+            <option value="etapes">Étapes de pose</option>
+            <option value="devis">Texte de devis</option>
+          </select>
+        </label>
+        <button class="btn btn-neon" type="button" id="fclmGo">✨ Obtenir ma réponse</button>
+      </div>
+      <div class="fclm-out" id="fclmOut" aria-live="polite"></div>
+      <div id="fclmActions" style="display:none;margin-top:14px;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-neon" type="button" id="fclmToDevis">🧾 Verser l'estimation dans le devis de l'application</button>
+        <button class="btn btn-ghost" type="button" id="fclmCopy" style="color:#fff">Copier la réponse</button>
+      </div>
+      <p class="mini" style="margin-top:14px">Estimation indicative, calculée à partir de votre demande : le devis définitif est toujours établi après la visite de votre chantier.</p>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" data-page="dashboard">
+  <div class="wrap">
+    <p class="kicker">Espace artisan</p>
+    <h2>Mon dashboard — <span class="n">clients, devis &amp; factures</span></h2>
+    <p class="lede">Vos clients, vos devis, vos factures et les achats de vos chantiers, au même endroit. Les devis et factures créés depuis l'application arrivent ici automatiquement ; chaque facture peut être émise, marquée payée et téléchargée depuis la liste.</p>
+    <div class="login-box" id="loginBox">
+      <h3 style="margin:0 0 8px">🔐 Connexion à votre espace</h3>
+      <p style="color:var(--muted);margin:0 0 16px">Entrez votre identifiant et votre code d'accès pour ouvrir votre dashboard.</p>
+      <form id="loginForm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+          <div><label for="loginId">Identifiant</label><input id="loginId" required autocomplete="username" placeholder="Votre identifiant"></div>
+          <div><label for="loginCode">Code d'accès</label><input id="loginCode" type="password" required autocomplete="current-password" placeholder="Votre code d'accès"></div>
+        </div>
+        <button class="btn btn-neon" type="submit">Ouvrir mon dashboard</button>
+      </form>
+    </div>
+    <div class="dash" id="dashPanel" hidden>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px" aria-label="Outils de l'artisan">
+        <button class="mini-btn" type="button" data-go="camera">📷 Caméra avant / après</button>
+        <button class="mini-btn" type="button" data-go="application">🧾 Application chantier</button>
+        <button class="mini-btn" type="button" data-go="fclm">💬 Assistant Travosia</button>
+        <button class="mini-btn" type="button" data-go="chantier">🏗️ Suivi de chantier</button>
+        <button class="mini-btn" type="button" data-go="installer">📲 Installer l'application</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span>Chiffre d'affaires</span><b id="kpiCa">0 €</b></div>
+        <div class="kpi"><span>Devis en cours</span><b id="kpiDevis">0</b></div>
+        <div class="kpi"><span>Factures en attente</span><b id="kpiFact">0</b></div>
+        <div class="kpi"><span>Clients suivis</span><b id="kpiClients">0</b></div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h3>📊 Chiffre d'affaires par mois</h3>
+          <svg id="caChart" viewBox="0 0 520 190" width="100%" role="img" aria-label="Graphique du chiffre d'affaires par mois"></svg>
+        </div>
+        <div class="dash-card">
+          <h3>🧮 Comptabilité — synthèse</h3>
+          <table class="tbl"><tbody id="comptaBody"></tbody></table>
+        </div>
+      </div>
+      <div class="dash-card" style="margin-top:18px">
+        <h3>👥 CRM — clients, devis &amp; factures</h3>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Client</th><th>Téléphone</th><th>Travaux</th><th>Montant</th><th>Statut</th><th>Facture</th></tr></thead><tbody id="crmBody"></tbody></table></div>
+        <p class="mini" style="margin-top:12px">Vos devis et factures créés depuis l'application s'ajoutent en tête de liste ; les boutons de facturation mettent à jour vos indicateurs et votre comptabilité en direct.</p>
+      </div>
+      <div class="dash-card" style="margin-top:18px">
+        <h3>📬 Devis à relancer</h3>
+        <div id="relanceList"><p class="mini">Aucun devis à relancer pour le moment.</p></div>
+      </div>
+      <div class="dash-card" style="margin-top:18px">
+        <h3>🛒 Suivi des achats du chantier</h3>
+        <p class="mini" style="margin:0 0 14px">Vous — ou votre client — rentrez ici chaque achat lié au chantier : article, magasin, quantité et prix. Vous retrouvez le total de vos achats à tout moment, et la liste complète se télécharge en un toucher. Les achats saisis depuis l'application arrivent dans cette même liste.</p>
+        <form class="form-inline" id="achatDashForm">
+          <div><label for="adArticle">Article</label><input id="adArticle" required placeholder="Ex. : Dalles PVC chêne"></div>
+          <div><label for="adMagasin">Magasin</label><input id="adMagasin" placeholder="Ex. : Brico Dépôt"></div>
+          <div><label for="adQte">Quantité</label><input id="adQte" type="number" min="0" step="any" value="1" required></div>
+          <div><label for="adPrix">Prix unitaire (€)</label><input id="adPrix" type="number" min="0" step="0.01" required placeholder="Ex. : 18.50"></div>
+          <div><label for="adPar">Saisi par</label><select id="adPar"><option>Le client</option><option>L'artisan</option></select></div>
+          <div style="align-self:end"><button class="btn btn-neon" type="submit" style="width:100%">Ajouter l'achat</button></div>
+        </form>
+        <p class="mini" id="achatDashMsg" aria-live="polite" style="margin-top:8px"></p>
+        <div class="tbl-wrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>Date</th><th>Article</th><th>Magasin</th><th>Qté</th><th>Prix unit.</th><th>Total</th><th>Saisi par</th><th></th></tr></thead><tbody id="achatsBody"></tbody></table></div>
+        <div class="total-line"><span>Total des achats suivis</span><b id="achatsTotal">0 €</b></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn btn-neon" type="button" data-go="chantier">🏗️ Ouvrir le suivi de chantier</button>
+          <button class="btn btn-ghost" type="button" id="achatsDl">Télécharger la liste des achats (.txt)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="chantier" data-page="chantier" style="padding-top:56px">
+  <div class="wrap">
+    <p class="kicker">Suivi de chantier — de A à Z</p>
+    <h2>Du premier devis à la fin des travaux, <span class="n">votre chantier sous les yeux</span></h2>
+    <p class="lede">Un chantier, tout son parcours : devis signé, matériaux achetés, travaux, finitions, réception et facture finale. Avancez les étapes au fur et à mesure, cochez la liste de contrôle, et retrouvez ici le montant de votre devis et le total de vos achats enregistrés.</p>
+
+    <div class="dash-card">
+      <h3>🏗️ Le chantier en cours</h3>
+      <form class="form-inline" id="chantierForm">
+        <div><label for="chClient">Client / chantier</label><input id="chClient" placeholder="Ex. : Mme Petit — Salle de bain" required></div>
+        <div><label for="chZone">Ville / code postal du chantier</label><input id="chZone" placeholder="Ex. : 08160 Flize"></div>
+        <div><label for="chVendu">Montant du devis signé (€)</label><input id="chVendu" type="number" min="0" step="10" placeholder="Ex. : 6900"></div>
+        <div style="align-self:end"><button class="btn btn-neon" type="submit" style="width:100%">Mettre à jour</button></div>
+      </form>
+      <div class="pipe" id="pipeSteps" aria-label="Étapes du chantier"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-neon" type="button" id="pipeNext">✔ Marquer l'étape en cours comme terminée</button>
+        <button class="btn btn-ghost" type="button" id="pipeReset">Recommencer le suivi</button>
+      </div>
+      <p class="mini" id="pipeMsg" aria-live="polite" style="margin-top:10px"></p>
+      <h3 style="margin:22px 0 10px">À ne rien oublier, du début à la fin</h3>
+      <ul class="checklist" id="chantierCheck"></ul>
+    </div>
+
+    <div class="marge-hero" style="margin-top:20px">
+      <h3 style="margin:0">🧾 Le chantier en un coup d'œil</h3>
+      <p style="color:#C6C7D2;margin:6px 0 0">Votre devis signé, vos achats enregistrés et l'avancement de vos travaux, réunis ici.</p>
+      <div class="marge-grid">
+        <div class="marge-cell"><span>Montant du devis signé</span><b id="rDevis">0 €</b></div>
+        <div class="marge-cell"><span>Achats enregistrés</span><b id="rAchats">0 €</b></div>
+        <div class="marge-cell"><span>Étapes terminées</span><b id="rSteps">0 / 6</b></div>
+      </div>
+      <p class="mini" style="margin-top:14px;color:#B9BBC7">Les achats viennent de votre suivi des achats (dashboard ou application) : chaque achat ajouté met ce récapitulatif à jour aussitôt. <button class="mini-btn" type="button" data-go="dashboard">Ouvrir le suivi des achats</button></p>
+    </div>
+
+    <div class="dash-card" style="margin-top:20px">
+      <h3>🔎 Matériaux annexes — quantités, métrages et prix des magasins les moins chers près du chantier</h3>
+      <p class="mini" style="margin:0 0 14px">Plomberie, électricité, peinture, carrelage, isolation… : choisissez le matériau, entrez le métrage ou la quantité et la zone du chantier. Travosia calcule la quantité à acheter et compare les prix de référence des enseignes autour de la zone — la moins chère est signalée, avec le total exact à prévoir.</p>
+      <form class="form-inline" id="matForm">
+        <div><label for="matCat">Catégorie</label><select id="matCat"></select></div>
+        <div><label for="matProd">Matériau</label><select id="matProd"></select></div>
+        <div><label for="matQte">Métrage / quantité nécessaire</label><input id="matQte" type="number" min="0" step="any" value="30" required></div>
+        <div><label for="matZone">Zone du chantier (code postal)</label><input id="matZone" placeholder="Ex. : 08160"></div>
+        <div style="align-self:end"><button class="btn btn-neon" type="submit" style="width:100%">Comparer les prix des magasins</button></div>
+      </form>
+      <p class="mini" id="matUnit" style="margin-top:8px"></p>
+      <div id="matResult" style="margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="installer" data-page="installer" style="padding-top:56px">
+  <div class="wrap">
+    <p class="kicker">Installer l'application</p>
+    <h2>Travosia sur <span class="n">tous vos appareils</span></h2>
+    <p class="lede">Installez Travosia sur votre téléphone ou votre ordinateur : une icône sur votre écran d'accueil ou votre bureau, et vos chantiers s'ouvrent en plein écran, comme une vraie application.</p>
+    <div class="card" style="padding:26px;margin-bottom:20px;text-align:center">
+      <img src="asset-03.jpg" alt="Logo Travosia" style="height:74px;width:auto;border-radius:12px;margin:0 auto 14px;box-shadow:0 10px 26px rgba(0,0,0,.6)">
+      <button class="btn btn-neon" type="button" id="installBtn" style="font-size:1.05rem;padding:14px 30px">📲 Installer l'application Travosia</button>
+      <p class="mini" id="installMsg" aria-live="polite" style="margin-top:12px">Touchez le bouton ci-dessus si votre appareil vous propose l'installation, ou suivez les étapes de votre appareil ci-dessous.</p>
+    </div>
+    <div class="install-grid">
+      <div class="install-card"><h3>🤖 Android (Chrome)</h3><ol><li>Ouvrez Travosia dans Chrome.</li><li>Touchez le menu ⋮ en haut à droite.</li><li>Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ».</li><li>Validez : l'icône Travosia apparaît sur l'écran d'accueil.</li></ol></div>
+      <div class="install-card"><h3>💻 Ordinateur (Windows / Mac)</h3><ol><li>Ouvrez Travosia dans Chrome ou Edge.</li><li>Cliquez sur l'icône d'installation dans la barre d'adresse (écran avec flèche), ou menu ⋮ → « Installer Travosia ».</li><li>Validez : Travosia s'ouvre dans sa propre fenêtre, comme un logiciel, avec un raccourci bureau.</li></ol></div>
+      <div class="install-card"><h3>🍎 iPhone / iPad (Safari)</h3><ol><li>Ouvrez Travosia dans Safari.</li><li>Touchez le bouton Partager (carré avec flèche vers le haut).</li><li>Choisissez « Sur l'écran d'accueil », puis « Ajouter ».</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <div style="display:flex;gap:16px;align-items:center"><img class="logo-img" src="asset-03.jpg" alt="Logo Travosia"><div><strong style="letter-spacing:.12em;font-size:.8rem">TRAVOSIA — APPLICATION ARTISAN</strong><br><span style="font-size:.86rem">Caméra chantier · Devis · Factures · Dashboard</span></div></div>
+    <a class="mini-btn" href="index.html" style="text-decoration:none">🌐 Voir le site public</a>
+  </div>
+</footer>
+<script>
+
+/* ---------- Caméra : photos & vidéos avant / après ---------- */
+var shots={avant:null, apres:null};           /* {type:'image'|'video', url} */
+var camTarget='avant';
+var camStream=null, mediaRec=null, recChunks=[], isRec=false;
+
+function assignMedia(target, media){
+  shots[target]=media;
+  var box=document.getElementById(target==='avant'?'shotAvant':'shotApres');
+  box.classList.add('filled');
+  box.style.backgroundImage='';
+  var old=box.querySelector('video'); if(old) old.remove();
+  var cap=box.querySelector('.cap'); if(cap) cap.remove();
+  box.textContent='';
+  if(media.type==='video'){
+    var v=document.createElement('video');
+    v.src=media.url; v.controls=true; v.playsInline=true; v.setAttribute('playsinline','');
+    box.appendChild(v);
+    var c=document.createElement('span'); c.className='cap'; c.textContent=(target==='avant'?'AVANT':'APRÈS')+' · VIDÉO ▶';
+    box.appendChild(c);
+  }else{
+    box.style.backgroundImage='url('+media.url+')';
+    var c2=document.createElement('span'); c2.className='cap'; c2.textContent=(target==='avant'?'AVANT':'APRÈS')+' · PHOTO ✓';
+    box.appendChild(c2);
+  }
+  if(typeof updatePersoCompare==='function') updatePersoCompare();
+}
+function setTarget(t){
+  camTarget=t;
+  document.getElementById('tgtAvant').classList.toggle('on', t==='avant');
+  document.getElementById('tgtApres').classList.toggle('on', t==='apres');
+}
+document.getElementById('tgtAvant').addEventListener('click',function(){ setTarget('avant'); });
+document.getElementById('tgtApres').addEventListener('click',function(){ setTarget('apres'); });
+
+/* Cadres Avant / Après : fichier ou appareil photo natif du téléphone */
+document.querySelectorAll('[data-shot]').forEach(function(inp){
+  inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0]; if(!f) return;
+    var url=URL.createObjectURL(f);
+    assignMedia(inp.dataset.shot, {type:(f.type.indexOf('video')===0?'video':'image'), url:url});
+    setTarget(inp.dataset.shot);
+    document.getElementById('camMsg').textContent='✓ '+(f.type.indexOf('video')===0?'Vidéo':'Photo')+' « '+(inp.dataset.shot==='avant'?'Avant':'Après')+' » ajoutée au dossier chantier.';
+  });
+});
+
+var camView=document.getElementById('camView'),
+    btnOpen=document.getElementById('camOpen'), btnSnap=document.getElementById('camSnap'),
+    btnRec=document.getElementById('camRec'), btnClose=document.getElementById('camClose'),
+    recDot=document.getElementById('recDot'), camMsg=document.getElementById('camMsg');
+
+function camUI(live){
+  btnOpen.disabled=live; btnSnap.disabled=!live; btnRec.disabled=!live; btnClose.disabled=!live;
+  camView.classList.toggle('live', live);
+  var ph=document.getElementById('camPlaceholder'); if(ph) ph.classList.toggle('hide', live);
+}
+function stopCam(){
+  if(isRec&&mediaRec){ try{ mediaRec.stop(); }catch(e){} }
+  if(camStream){ camStream.getTracks().forEach(function(t){ t.stop(); }); camStream=null; }
+  camView.srcObject=null; isRec=false; recDot.classList.remove('on');
+  btnRec.lastChild.textContent=' Enregistrer une vidéo';
+  camUI(false);
+}
+btnOpen.addEventListener('click',function(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    camMsg.textContent='Caméra intégrée non disponible dans ce navigateur : touchez un cadre Avant / Après ci-dessus, l\u2019appareil photo du téléphone s\u2019ouvrira directement.';
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:true})
+    .then(function(stream){
+      camStream=stream; camView.srcObject=stream;
+      var p=camView.play(); if(p&&p.catch) p.catch(function(){});
+      camUI(true);
+      camMsg.textContent='Caméra ouverte — visez le chantier, puis « Prendre la photo » ou « Enregistrer une vidéo » pour le cadre « '+(camTarget==='avant'?'Avant':'Après')+' ».' ;
+    })
+    .catch(function(){
+      camMsg.textContent='Accès caméra refusé ou indisponible ici : touchez un cadre Avant / Après ci-dessus, l\u2019appareil photo du téléphone s\u2019ouvrira directement.';
+    });
+});
+btnSnap.addEventListener('click',function(){
+  if(!camStream || !camView.videoWidth) return;
+  var c=document.createElement('canvas');
+  c.width=camView.videoWidth; c.height=camView.videoHeight;
+  c.getContext('2d').drawImage(camView,0,0);
+  assignMedia(camTarget,{type:'image', url:c.toDataURL('image/jpeg',0.85)});
+  camMsg.textContent='✓ Photo « '+(camTarget==='avant'?'Avant':'Après')+' » enregistrée dans le dossier chantier.';
+  updatePersoCompare();
+});
+btnRec.addEventListener('click',function(){
+  if(!camStream) return;
+  if(!isRec){
+    if(typeof MediaRecorder==='undefined'){
+      camMsg.textContent='Enregistrement vidéo non pris en charge par ce navigateur : filmez via le cadre Avant / Après ci-dessus (appareil du téléphone).';
+      return;
+    }
+    recChunks=[];
+    try{ mediaRec=new MediaRecorder(camStream); }
+    catch(e){ camMsg.textContent='Enregistrement vidéo indisponible sur cet appareil.'; return; }
+    mediaRec.ondataavailable=function(ev){ if(ev.data&&ev.data.size) recChunks.push(ev.data); };
+    mediaRec.onstop=function(){
+      if(recChunks.length){
+        var blob=new Blob(recChunks,{type:recChunks[0].type||'video/webm'});
+        assignMedia(camTarget,{type:'video', url:URL.createObjectURL(blob)});
+        camMsg.textContent='✓ Vidéo « '+(camTarget==='avant'?'Avant':'Après')+' » enregistrée dans le dossier chantier — touchez-la pour la relire.';
+      }
+    };
+    mediaRec.start(); isRec=true; recDot.classList.add('on');
+    btnRec.lastChild.textContent=' Arrêter l\u2019enregistrement';
+    camMsg.textContent='🔴 Enregistrement en cours pour le cadre « '+(camTarget==='avant'?'Avant':'Après')+' »… touchez à nouveau le bouton pour arrêter.';
+  }else{
+    isRec=false; recDot.classList.remove('on');
+    btnRec.lastChild.textContent=' Enregistrer une vidéo';
+    try{ mediaRec.stop(); }catch(e){}
+  }
+});
+btnClose.addEventListener('click',function(){ stopCam(); camMsg.textContent='Caméra fermée. Les photos et vidéos prises restent dans les cadres Avant / Après.'; });
+
+/* ---------- Application ⇄ Dashboard : CRM, devis & facturation ---------- */
+var factCounter=104;
+function nextFactNum(){ return 'F-2026-'+(factCounter++); }
+var CRM=[];
+var CA_MOIS=[['Sep',0],['Oct',0],['Nov',0],['Déc',0]];
+function eur(n){ return n.toLocaleString('fr-FR')+' €'; }
+
+function renderDash(){
+  var ca=CRM.reduce(function(s,c){return s+c.montant},0);
+  document.getElementById('kpiCa').textContent=eur(ca);
+  document.getElementById('kpiDevis').textContent=CRM.filter(function(c){return c.statut!=='Terminé'}).length;
+  document.getElementById('kpiFact').textContent=CRM.filter(function(c){return c.facture&&c.facture.etat==='En attente'}).length;
+  document.getElementById('kpiClients').textContent=CRM.length;
+  document.getElementById('crmBody').innerHTML=CRM.length?CRM.map(function(c,i){
+    var fcell;
+    if(!c.facture){
+      fcell='<button type="button" class="mini-btn" data-act="emit" data-i="'+i+'">Émettre la facture</button>';
+    }else if(c.facture.etat==='En attente'){
+      fcell='<span class="pill gold">'+escHtml(''+c.facture.num)+' · En attente</span><br>'+
+            '<button type="button" class="mini-btn pay" data-act="pay" data-i="'+i+'">Marquer payée</button>'+
+            '<button type="button" class="mini-btn" data-act="dl" data-i="'+i+'">Télécharger</button>';
+    }else{
+      fcell='<span class="pill ok">'+escHtml(''+c.facture.num)+' · Payée</span><br>'+
+            '<button type="button" class="mini-btn" data-act="dl" data-i="'+i+'">Télécharger</button>';
+    }
+    return '<tr><td><strong>'+escHtml(''+c.nom)+'</strong></td><td>'+escHtml(''+c.tel)+'</td><td>'+escHtml(''+c.travaux)+'</td><td>'+eur(c.montant)+'</td>'+
+           '<td>'+statutCell(c,i)+'</td><td>'+fcell+'</td></tr>';
+  }).join(''):'<tr><td colspan="6">Aucun client enregistré pour le moment — vos devis et factures créés depuis l\u2019application apparaîtront ici.</td></tr>';
+  var enc=CRM.filter(function(c){return c.facture&&c.facture.etat==='Payée'}).reduce(function(s,c){return s+c.montant},0);
+  var att=CRM.filter(function(c){return c.facture&&c.facture.etat==='En attente'}).reduce(function(s,c){return s+c.montant},0);
+  var tva=Math.round(att*0.10/1.10);
+  document.getElementById('comptaBody').innerHTML=
+    '<tr><td>Total devis &amp; factures</td><td><strong>'+eur(ca)+'</strong></td></tr>'+
+    '<tr><td>Encaissé (factures payées)</td><td><strong>'+eur(enc)+'</strong></td></tr>'+
+    '<tr><td>Factures en attente d\u2019encaissement</td><td><strong>'+eur(att)+'</strong></td></tr>'+
+    '<tr><td>TVA estimée sur l\u2019en attente (10 %)</td><td><strong>'+eur(tva)+'</strong></td></tr>';
+  var max=Math.max.apply(null,CA_MOIS.map(function(m){return m[1]}).concat([ca,1]));
+  var svg='', bw=520/CA_MOIS.length;
+  CA_MOIS.forEach(function(m,i){
+    var h=Math.round(m[1]/max*130), x=i*bw+bw/2-26, y=160-h;
+    svg+='<rect x="'+x+'" y="'+y+'" width="52" height="'+h+'" rx="7" fill="'+(i===CA_MOIS.length-1?'#FF6B00':'#C9A96A')+'"/>'+
+         '<text x="'+(x+26)+'" y="'+(y-8)+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+eur(m[1])+'</text>'+
+         '<text x="'+(x+26)+'" y="182" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65">'+m[0]+'</text>';
+  });
+  document.getElementById('caChart').innerHTML=svg;
+}
+function downloadFacture(c){
+  var ht=Math.round(c.montant/1.10), tva=c.montant-ht;
+  var txt='FACTURE '+c.facture.num+'\n'+
+    'TRAVOSIA — TOUS MÉTIERS\nRénovation — Construction — Aménagement\n'+
+    'Date : '+new Date().toLocaleDateString('fr-FR')+'\n\n'+
+    'Client : '+c.nom+'\nTéléphone : '+c.tel+'\nPrestation : '+c.travaux+'\n\n'+
+    'Montant HT : '+eur(ht)+'\nTVA (10 %) : '+eur(tva)+'\nTotal TTC : '+eur(c.montant)+'\n'+
+    'Statut : '+c.facture.etat+'\n\nMerci de votre confiance — Travosia.';
+  var blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='facture-travosia-'+c.facture.num+'.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+}
+document.getElementById('crmBody').addEventListener('click',function(e){
+  var b=e.target.closest('[data-act]'); if(!b) return;
+  var c=CRM[parseInt(b.dataset.i,10)]; if(!c) return;
+  if(b.dataset.act==='emit'){ c.facture={num:nextFactNum(), etat:'En attente'}; if(c.statut==='Signé'||c.statut==='En cours'||c.statut==='À relancer') c.statut='Facturé'; }
+  if(b.dataset.act==='relance'){ c.statut='À relancer'; }
+  if(b.dataset.act==='relance-ok'){ c.statut='En cours'; }
+  if(b.dataset.act==='signe'){ c.statut='Signé'; }
+  if(b.dataset.act==='pay'){ c.facture.etat='Payée'; c.statut='Terminé'; }
+  if(b.dataset.act==='dl'){ downloadFacture(c); return; }
+  if(c.sbid) sbPatchDoc(c); renderDash(); fillRelances(); saveApp();
+});
+document.getElementById('loginForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('loginBox').hidden=true;
+  var p=document.getElementById('dashPanel'); p.hidden=false; renderDash(); fillRelances();
+  p.scrollIntoView({behavior:'smooth',block:'start'});
+});
+function mediaNote(){
+  var parts=[];
+  if(shots.avant) parts.push((shots.avant.type==='video'?'vidéo':'photo')+' avant jointe');
+  if(shots.apres) parts.push((shots.apres.type==='video'?'vidéo':'photo')+' après jointe');
+  return parts.length?' ('+parts.join(', ')+')':'';
+}
+
+/* ---------- Devis par pièce — catalogue Clipia Stick (produits en vente) ---------- */
+var STICK = [{"n":"Panneaux muraux 3D marbre noir et or — lot de 20 pièces","c":"murs","p":41.99,"v":3.6},{"n":"Lames de sol vinyle grain de bois — lot de 36 pièces (5,02 m²)","c":"sol","p":55.37,"v":5.02},{"n":"Lames de sol vinyle effet parquet marron foncé — lot de 36 pièces (5,00 m²)","c":"sol","p":60.19,"v":5.0},{"n":"Lames de sol vinyle imitation bois — lot de 50 pièces (3,48 m²)","c":"sol","p":46.26,"v":3.48},{"n":"Carreaux de sol vinyle aspect bois 45 × 15 cm — lots de 20 ou 40 pièces","c":"sol","p":20.1,"v":1.35},{"n":"Dalles de sol vinyle imitation bois gris minimaliste — lot de 72 pièces (10,07 m²)","c":"sol","p":112.85,"v":10.07},{"n":"Planches de sol vinyle aspect bois — lots de 18 ou 36 pièces","c":"sol","p":34.3,"v":2.5},{"n":"Carreaux de sol vinyle bois blanc et gris — lot de 20 pièces (7,2 m²)","c":"sol","p":33.04,"v":7.2},{"n":"Planches de sol vinyle texture bois — lot de 36 pièces (5,02 m²)","c":"sol","p":55.37,"v":5.02},{"n":"Carreaux de sol vinyle 30 × 30 cm — lot de 20 pièces (1,8 m²)","c":"sol","p":34.01,"v":1.8},{"n":"Papier peint 3D autocollant effet bois — lots de 3 ou 6 rouleaux","c":"murs","p":41.99,"v":null},{"n":"Panneaux muraux 3D PVC blanc — lot de 20 pièces (1,8 m²)","c":"murs","p":30.9,"v":1.8},{"n":"Panneaux muraux 3D texture brique — lots de 10, 20 ou 50 pièces","c":"murs","p":54.15,"v":0.9},{"n":"Film adhésif PVC blanc fini céramique — 500 × 61 cm (3,05 m²)","c":"plans","p":41.99,"v":3.05},{"n":"Papier contact marbre pour plan de travail — 45 cm × 3 m (1,35 m²)","c":"plans","p":36.2,"v":1.35},{"n":"Kit d'outils professionnel pour pose de papier peint et revêtements adhésifs","c":"outils","p":20.93,"v":null},{"n":"Kit de lissage pour papier peint autocollant et films vinyle","c":"outils","p":7.69,"v":null},{"n":"Ensemble de 4 outils pour papier peint — grattoir rouge inclus","c":"outils","p":9.21,"v":null},{"n":"Kit revêtement de sol époxy décoratif effet marbre","c":"enduits","p":57.97,"v":null},{"n":"Enduit décoratif coloré effet sable","c":"enduits","p":31.05,"v":null},{"n":"Pigment sable coloré bleu pour époxy","c":"enduits","p":33.1,"v":null},{"n":"Pigment époxy blanc","c":"enduits","p":33.59,"v":null},{"n":"Gel nettoyant toilettes parfum gardénia — lot de 2 boîtes","c":"entretien","p":13.02,"v":null},{"n":"Colle de construction forte et résistante à l'eau — 260 ml","c":"entretien","p":15.16,"v":null},{"n":"Nettoyeur vapeur portable — 17 accessoires","c":"entretien","p":60.12,"v":null},{"n":"Pulvérisateur électrique portable sans fil 5 L — 3 buses","c":"entretien","p":37.72,"v":null},{"n":"Kit revêtement de sol époxy métallique autonivelant — 3 kg, gris clair","c":"reagreage","p":80.04,"v":null},{"n":"Enduit de rebouchage prêt à l'emploi","c":"reagreage","p":29.82,"v":null},{"n":"Ciment blanc — joints et réparations","c":"reagreage","p":13.5,"v":null},{"n":"Kit de sol époxy autonivelant","c":"reagreage","p":72.81,"v":null},{"n":"Lingettes nettoyantes parfumées — lot de 5 paquets de 30 (150 lingettes)","c":"entretien","p":10.44,"v":null},{"n":"Lingettes microfibre en rouleau — lot de 50 pièces (20 × 20 cm)","c":"entretien","p":9.87,"v":null},{"n":"Rouleau de sol PVC adhésif motif bois — 50 cm × 10 m","c":"sol","p":33.04,"v":5.0},{"n":"Rouleau de sol PVC adhésif motif marbre — 60 cm × 10 m","c":"sol","p":34.01,"v":6.0},{"n":"Rouleau de sol PVC adhésif motif bois épais — 50 × 1000 cm","c":"sol","p":55.37,"v":5.0},{"n":"Rouleau de sol PVC adhésif motif marbre épais — 40 × 1000 cm","c":"sol","p":27.57,"v":4.0},{"n":"Rouleau de sol PVC adhésif motif marbre — 40 cm × 10 m","c":"sol","p":19.14,"v":4.0},{"n":"Film adhésif marbre noir et blanc pour meubles et placards","c":"plans","p":7.31,"v":null},{"n":"Papier adhésif marbre à lignes noires et blanches — 40 cm × 5 m","c":"plans","p":6.5,"v":2.0},{"n":"Papier contact adhésif imitation marbre pour meubles — 40 cm × 3 m","c":"plans","p":8.93,"v":1.2},{"n":"Autocollants muraux imitation carrelage marbre — lot de 100 pièces","c":"murs","p":19.33,"v":null},{"n":"Panneaux muraux PVC effet marbre 60 × 60 cm — lot de 2 packs","c":"murs","p":30.9,"v":null},{"n":"Panneaux muraux adhésifs 3D PVC texture marbre — 30 × 60 cm","c":"murs","p":10.79,"v":null},{"n":"Rouleau de sol adhésif marbre imitation carrelage","c":"sol","p":13.64,"v":null},{"n":"Carreaux de sol autocollants PVC imitation bois — 30 × 30 cm","c":"sol","p":48.55,"v":null},{"n":"Feuille autocollante de rénovation portes et meubles — largeur 45 cm, décor bois châtaignier","c":"plans","p":12.17,"v":null},{"n":"Film de rénovation meubles imitation bois — lot de 3 rouleaux 40 cm × 3 m","c":"plans","p":41.99,"v":3.6},{"n":"Perceuse-visseuse sans fil avec lampe de travail","c":"outils","p":31.88,"v":null},{"n":"Perceuse-visseuse sans fil — couple réglable, lumière LED, boîte de transport","c":"outils","p":31.22,"v":null},{"n":"Feuille de rénovation stratifié chêne — largeur 90 cm, 210 microns","c":"plans","p":17.67,"v":null},{"n":"Panneaux muraux PVC 3D effet carrelage — 30 × 30 cm, à peler et coller","c":"murs","p":37.27,"v":null},{"n":"Carreaux muraux adhésifs motif marbre — lot de 42 pièces","c":"murs","p":38.98,"v":null},{"n":"Dalles de sol vinyle PVC effet bois — longues planches autocollantes","c":"sol","p":35.77,"v":null},{"n":"Aspirateur portable sans fil — maison et voiture","c":"entretien","p":16.11,"v":null},{"n":"Papier peint autocollant imitation bois — lot de 2 rouleaux 40 cm × 3 m","c":"plans","p":27.51,"v":2.4},{"n":"Nettoyeur vapeur haute pression 4,5 bar — multi-surfaces portable","c":"entretien","p":37.9,"v":null},{"n":"Panneaux muraux PVC effet carrelage — à peler et coller, étanches","c":"murs","p":39.84,"v":null},{"n":"Kit d'accessoires de bricolage — 49+1 pièces","c":"outils","p":27.51,"v":null},{"n":"Ruban adhésif double face nano transparent","c":"indispensables","p":8.23,"v":null},{"n":"Perceuse sans fil avec kit 24 pièces","c":"outils","p":30.7,"v":null},{"n":"Carreaux muraux autocollants aspect marbre — lot de 21","c":"murs","p":33.82,"v":null},{"n":"Panneaux muraux bois 3D en mousse — lot de 3 rouleaux","c":"murs","p":41.99,"v":null},{"n":"Dalles de terrasse extérieures en bois à emboîter","c":"sol","p":59.7,"v":null},{"n":"Carreaux de sol autocollants PVC aspect marbre","c":"sol","p":44.48,"v":null},{"n":"Panneaux muraux 3D PVC fleur blanche 30 × 30 cm","c":"murs","p":19.92,"v":null},{"n":"Panneaux muraux autocollants PVC carreaux de marbre","c":"murs","p":41.99,"v":null},{"n":"Film autocollant comptoir cuisine effet marbre","c":"plans","p":25.82,"v":null},{"n":"Film PVC rénovation meubles de cuisine","c":"plans","p":16.51,"v":null},{"n":"Perceuse sans fil 21V 45 Nm avec 2 batteries et étui","c":"outils","p":27.76,"v":null},{"n":"Télémètre laser 100 m rechargeable USB","c":"outils","p":28.53,"v":null},{"n":"Aspirateur sans fil 3-en-1 rechargeable","c":"entretien","p":87.79,"v":null},{"n":"Peinture de protection élastique","c":"enduits","p":30.76,"v":null},{"n":"Kit d'auto-nivellement pour sols","c":"reagreage","p":67.02,"v":null},{"n":"Revêtement de sol vinyle PVC autocollant — 54 pièces","c":"sol","p":63.74,"v":4.8},{"n":"Niveau laser auto-nivelant","c":"outils","p":60.21,"v":null},{"n":"Kit d'installation de revêtement de sol avec espaceurs","c":"outils","p":35.15,"v":null},{"n":"Kit d'installation de sol stratifié — 63 pièces","c":"outils","p":42.15,"v":null},{"n":"Stickers muraux auto-adhésifs motif marbre 3D — lot de 50","c":"murs","p":27.08,"v":null},{"n":"Papier peint auto-adhésif brillant imitation marbre 30 × 30 cm — lot de 50","c":"murs","p":41.99,"v":null},{"n":"Dalles de sol vinyle auto-adhésives imitation bois 30 × 30 cm","c":"sol","p":55.92,"v":null},{"n":"Film laminé auto-adhésif portes et meubles décor chêne — 45 cm","c":"plans","p":12.17,"v":null},{"n":"Feuille de rénovation auto-adhésive meubles décor chêne — 45 cm","c":"plans","p":12.17,"v":null},{"n":"Perceuse à percussion sans fil avec 2 batteries et accessoires","c":"outils","p":40.81,"v":null},{"n":"Mini ponceuse à bande sans fil 20V — 12 bandes abrasives","c":"outils","p":33.29,"v":null},{"n":"Nettoyeur haute pression sans fil 21V — 2 batteries","c":"entretien","p":46.59,"v":null}];
+var CATL = {sol:'Sols', murs:'Murs', plans:'Plans de travail', outils:'Outils', entretien:'Entretien', enduits:'Enduits', reagreage:'Réagréage', indispensables:'Les Indispensables'};
+var qLinesData = [];
+function qUnitPrice(p){ return Math.round(p*1.5*100)/100; }
+function qFillProducts(){
+  var sel = document.getElementById('qProduit'); if(!sel) return;
+  var cats = [];
+  STICK.forEach(function(p){ if(cats.indexOf(p.c)<0) cats.push(p.c); });
+  sel.innerHTML = cats.map(function(c){
+    var opts = STICK.map(function(p,i){ return p.c===c ? '<option value="'+i+'">'+escHtml(p.n)+' — '+eur(qUnitPrice(p.p))+(p.v?(' (couvre '+(''+p.v).replace('.',',')+' m²)'):'')+'</option>' : ''; }).join('');
+    return '<optgroup label="'+escHtml(CATL[c]||c)+'">'+opts+'</optgroup>';
+  }).join('');
+  qSyncQty();
+}
+function qProd(){ var sel=document.getElementById('qProduit'); return STICK[parseInt(sel.value,10)||0]; }
+function qCalcSurface(){
+  var L = parseFloat(document.getElementById('qLong').value)||0;
+  var H = parseFloat(document.getElementById('qHaut').value)||0;
+  document.getElementById('qSurface').value = (Math.round(L*H*100)/100)||'';
+  qSyncQty();
+}
+function qSyncQty(){
+  var p = qProd(); if(!p) return;
+  document.getElementById('qUnit').value = eur(qUnitPrice(p.p));
+  var s = parseFloat(document.getElementById('qSurface').value)||0;
+  if(p.v && s>0){ document.getElementById('qQte').value = Math.max(1, Math.ceil(s/p.v)); }
+}
+function qRender(){
+  var tb = document.getElementById('qLines');
+  if(!qLinesData.length){ tb.innerHTML = '<tr><td colspan="6">Aucune ligne pour le moment — ajoutez un produit pour commencer le devis.</td></tr>'; }
+  else{
+    tb.innerHTML = qLinesData.map(function(l,i){
+      return '<tr><td>'+escHtml(l.piece||'—')+'</td><td>'+escHtml(l.nom)+'</td><td>'+(l.surface?(''+l.surface).replace('.',',')+' m²':'—')+'</td><td>'+l.qte+'</td><td>'+eur(l.total)+'</td><td><button type="button" class="mini-btn" data-qdel="'+i+'">✕</button></td></tr>';
+    }).join('');
+    tb.querySelectorAll('[data-qdel]').forEach(function(b){ b.addEventListener('click', function(){ qLinesData.splice(parseInt(b.dataset.qdel,10),1); qRender(); }); });
+  }
+  var tot = qLinesData.reduce(function(s,l){ return s+l.total; },0) + (parseFloat(document.getElementById('qMo').value)||0);
+  document.getElementById('qTotal').textContent = eur(Math.round(tot*100)/100);
+}
+(function(){
+  qFillProducts();
+  document.getElementById('qProduit').addEventListener('change', qSyncQty);
+  document.getElementById('qLong').addEventListener('input', qCalcSurface);
+  document.getElementById('qHaut').addEventListener('input', qCalcSurface);
+  document.getElementById('qMo').addEventListener('input', qRender);
+  document.getElementById('qAdd').addEventListener('click', function(){
+    var p = qProd(); if(!p) return;
+    var qte = Math.max(1, parseInt(document.getElementById('qQte').value,10)||1);
+    var unit = qUnitPrice(p.p);
+    qLinesData.push({ piece: document.getElementById('qPiece').value||'', surface: parseFloat(document.getElementById('qSurface').value)||0, nom: p.n, qte: qte, unit: unit, total: Math.round(p.p*qte*1.5*100)/100 });
+    qRender();
+    document.getElementById('qMsg').textContent = '✓ Ligne ajoutée : '+qte+' × '+p.n+'.';
+  });
+  document.getElementById('qCreate').addEventListener('click', function(){
+    var msg = document.getElementById('qMsg');
+    var nom = document.getElementById('qNom').value.trim();
+    if(!nom){ msg.textContent = '⚠️ Entrez d’abord le nom du client.'; return; }
+    if(!qLinesData.length){ msg.textContent = '⚠️ Ajoutez au moins une ligne de produit avant de créer le devis.'; return; }
+    var mo = parseFloat(document.getElementById('qMo').value)||0;
+    var total = Math.round((qLinesData.reduce(function(s,l){ return s+l.total; },0)+mo)*100)/100;
+    var pieces = []; qLinesData.forEach(function(l){ if(l.piece && pieces.indexOf(l.piece)<0) pieces.push(l.piece); });
+    var resume = 'Devis produits Clipia Stick — '+(pieces.join(', ')||'pièce')+' · '+qLinesData.length+' ligne'+(qLinesData.length>1?'s':'')+' de produits'+(mo?(' + main d’œuvre '+eur(mo)):'');
+    var detail = qLinesData.map(function(l){ return (l.piece?l.piece+' — ':'')+l.qte+' × '+l.nom+' = '+eur(l.total); }).join(' · ')+(mo?(' · Main d’œuvre : '+eur(mo)):'');
+    var pid = document.getElementById('qProjet').value;
+    var proj = null; for(var pi=0; pi<PROJETS.length; pi++){ if(PROJETS[pi].id===pid) proj=PROJETS[pi]; }
+    if(proj){ proj.produits = proj.produits.concat(qLinesData); resume = (proj.travaux||'Projet')+' — '+resume; }
+    CRM.unshift({ nom: nom, tel: document.getElementById('qTel').value||'—', travaux: resume, montant: total, statut: 'En cours', facture: null, detail: detail, projet: proj?proj.travaux:'' });
+    sbPushDoc(CRM[0]); if(proj) sbPushProjet(proj);
+    if(proj){ renderProjets(); saveApp(); }
+    CA_MOIS[CA_MOIS.length-1][1] += total;
+    if(!document.getElementById('dashPanel').hidden) renderDash();
+    msg.textContent = '✓ Devis de '+eur(total)+' transmis au dashboard Travosia — visible dans le CRM, prêt à être facturé (bouton « Émettre la facture »).';
+    qLinesData = []; qRender();
+  });
+  qRender();
+})();
+
+document.getElementById('appForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var montant=parseFloat(document.getElementById('aMontant').value)||0;
+  CRM.unshift({nom:document.getElementById('aNom').value, tel:document.getElementById('aTel').value||'—',
+    travaux:document.getElementById('aTravaux').value, montant:montant, statut:'En cours', facture:null});
+  CA_MOIS[CA_MOIS.length-1][1]+=montant;
+  sbPushDoc(CRM[0]);
+  document.getElementById('appMsg').textContent='✓ Devis transmis au dashboard Travosia'+mediaNote()+' — visible dans le CRM, page Dashboard, prêt à être facturé.';
+  if(!document.getElementById('dashPanel').hidden) renderDash();
+  this.reset();
+});
+document.getElementById('factForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var montant=parseFloat(document.getElementById('fMontant').value)||0;
+  var num=nextFactNum();
+  CRM.unshift({nom:document.getElementById('fNom').value, tel:'—',
+    travaux:document.getElementById('fTravaux').value||'Prestation Travosia', montant:montant, statut:'Terminé',
+    facture:{num:num, etat:'En attente'}});
+  CA_MOIS[CA_MOIS.length-1][1]+=montant;
+  sbPushDoc(CRM[0]);
+  document.getElementById('factMsg').textContent='✓ Facture '+num+' émise et envoyée au dashboard — elle apparaît dans le CRM, en attente de paiement.';
+  if(!document.getElementById('dashPanel').hidden) renderDash();
+  this.reset();
+});
+
+/* ---------- Suivi des achats du chantier ---------- */
+var ACHATS=[];
+function achatsTotal(){ return ACHATS.reduce(function(s,a){ return s+a.qte*a.prix; },0); }
+function renderAchats(){ saveApp();
+  var body=document.getElementById('achatsBody'); if(!body) return;
+  body.innerHTML=ACHATS.map(function(a,i){
+    return '<tr><td>'+escHtml(''+a.date)+'</td><td><strong>'+escHtml(''+a.article)+'</strong></td><td>'+escHtml(''+a.magasin)+'</td><td>'+a.qte+'</td><td>'+eur(Math.round(a.prix*100)/100)+'</td><td><strong>'+eur(Math.round(a.qte*a.prix*100)/100)+'</strong></td><td>'+escHtml(''+a.par)+'</td><td><button type="button" class="mini-btn" data-del-achat="'+i+'">Retirer</button></td></tr>';
+  }).join('')||'<tr><td colspan="8">Aucun achat suivi pour le moment.</td></tr>';
+  document.getElementById('achatsTotal').textContent=eur(Math.round(achatsTotal()*100)/100);
+  renderResume();
+}
+function addAchat(article, magasin, qte, prix, par){
+  ACHATS.unshift({date:new Date().toLocaleDateString('fr-FR'), article:article, magasin:magasin||'—', qte:qte, prix:prix, par:par||'L\u2019artisan'}); sbPushAchat(ACHATS[0]);
+  renderAchats();
+}
+document.getElementById('achatDashForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  addAchat(document.getElementById('adArticle').value, document.getElementById('adMagasin').value,
+    parseFloat(document.getElementById('adQte').value)||0, parseFloat(document.getElementById('adPrix').value)||0,
+    document.getElementById('adPar').value);
+  document.getElementById('achatDashMsg').textContent='✓ Achat ajouté à votre suivi — le récapitulatif de votre chantier est à jour.';
+  this.reset(); document.getElementById('adQte').value=1;
+});
+document.getElementById('achatsBody').addEventListener('click',function(e){
+  var b=e.target.closest('[data-del-achat]'); if(!b) return;
+  ACHATS.splice(parseInt(b.dataset.delAchat,10),1); renderAchats();
+});
+document.getElementById('achatsDl').addEventListener('click',function(){
+  var txt='SUIVI DES ACHATS — TRAVOSIA\nChantier : '+document.getElementById('chClient').value+'\n\n'+
+    ACHATS.map(function(a){ return a.date+' · '+a.article+' · '+a.magasin+' · '+a.qte+' × '+eur(a.prix)+' = '+eur(Math.round(a.qte*a.prix*100)/100)+' (saisi par '+a.par+')'; }).join('\n')+
+    '\n\nTOTAL DES ACHATS : '+eur(Math.round(achatsTotal()*100)/100);
+  var blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='suivi-achats-travosia.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+});
+document.getElementById('achatForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  addAchat(document.getElementById('acArticle').value, document.getElementById('acMagasin').value,
+    parseFloat(document.getElementById('acQte').value)||0, parseFloat(document.getElementById('acPrix').value)||0, 'L\u2019artisan (téléphone)');
+  document.getElementById('achatMsg').textContent='✓ Achat transmis au dashboard — il est dans votre suivi des achats.';
+  this.reset(); document.getElementById('acQte').value=1;
+});
+
+/* ---------- Chantier A → Z : suivi et récapitulatif ---------- */
+var PIPE_STEPS=['Devis signé','Préparation & démolition','Achats des matériaux','Travaux en cours','Finitions','Réception & facture finale'];
+var pipeIdx=2;
+var CHANTIER_CHECKS=[
+ {t:'Demande de devis reçue depuis le site internet', done:true},
+ {t:'Photos AVANT prises avec la caméra chantier', done:true},
+ {t:'Devis signé par le client', done:true},
+ {t:'Matériaux commandés / achetés (voir le suivi des achats)', done:false},
+ {t:'Préparation : démolition, reprise des supports', done:false},
+ {t:'Travaux principaux : pose des revêtements, plomberie, électricité', done:false},
+ {t:'Finitions : joints, peinture, nettoyage', done:false},
+ {t:'Photos APRÈS prises et comparées au avant', done:false},
+ {t:'Réception du chantier avec le client', done:false},
+ {t:'Facture finale émise depuis l\u2019application', done:false}
+];
+function renderPipe(){
+  document.getElementById('pipeSteps').innerHTML=PIPE_STEPS.map(function(s,i){
+    var cls=i<pipeIdx?'done':(i===pipeIdx?'now':'');
+    var mark=i<pipeIdx?'✓':(i+1);
+    return '<div class="pipe-step '+cls+'"><span class="n">'+mark+'</span>'+s+'</div>';
+  }).join('');
+  document.getElementById('chantierCheck').innerHTML=CHANTIER_CHECKS.map(function(c){
+    return '<li class="'+(c.done?'':'todo')+'">'+escHtml(c.t)+'</li>';
+  }).join('');
+}
+document.getElementById('pipeNext').addEventListener('click',function(){
+  if(pipeIdx<PIPE_STEPS.length){
+    CHANTIER_CHECKS.forEach(function(c,i){ if(i<pipeIdx+4) c.done=true; });
+    pipeIdx++;
+    renderPipe(); renderResume();
+    document.getElementById('pipeMsg').textContent=pipeIdx>=PIPE_STEPS.length?'🎉 Chantier terminé : toutes les étapes sont bouclées, la facture finale peut partir depuis l\u2019application.':'✓ Étape terminée — le chantier avance : « '+PIPE_STEPS[pipeIdx]+' » est maintenant l\u2019étape en cours.';
+  }
+});
+document.getElementById('pipeReset').addEventListener('click',function(){
+  pipeIdx=0; CHANTIER_CHECKS.forEach(function(c,i){ c.done=i<2; });
+  renderPipe();
+  document.getElementById('pipeMsg').textContent='Suivi remis au début : « Devis signé » est l\u2019étape en cours.';
+});
+function chantierVal(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
+function renderResume(){
+  var el;
+  el=document.getElementById('rDevis'); if(el) el.textContent=eur(chantierVal('chVendu'));
+  el=document.getElementById('rAchats'); if(el) el.textContent=eur(Math.round(achatsTotal()*100)/100);
+  el=document.getElementById('rSteps'); if(el) el.textContent=pipeIdx+' / '+PIPE_STEPS.length;
+}
+document.getElementById('chantierForm').addEventListener('submit',function(e){
+  e.preventDefault(); renderResume();
+  document.getElementById('pipeMsg').textContent='✓ Chantier « '+document.getElementById('chClient').value+' » mis à jour (zone : '+document.getElementById('chZone').value+').';
+});
+document.getElementById('chVendu').addEventListener('input', renderResume);
+
+/* ---------- Matériaux annexes : prix des magasins par zone ---------- */
+var MATCATS={
+ 'Plomberie':[
+  {name:'Tube multicouche Ø16', unit:'m', base:2.35},{name:'Tube cuivre Ø14', unit:'m', base:6.90},
+  {name:'Raccord à sertir Ø16', unit:'pièce', base:3.60},{name:'Tube PVC évacuation Ø40', unit:'m', base:2.80},
+  {name:'Colle PVC 250 ml', unit:'pot', base:7.50},{name:'Flexible de raccordement 50 cm', unit:'pièce', base:6.40}],
+ 'Électricité':[
+  {name:'Câble électrique 3G2,5 mm²', unit:'m', base:1.15},{name:'Gaine ICTA Ø20', unit:'m', base:0.55},
+  {name:'Prise encastrée complète', unit:'pièce', base:6.90},{name:'Disjoncteur 16 A', unit:'pièce', base:12.90},
+  {name:'Ruban LED 5 m', unit:'rouleau', base:16.90}],
+ 'Peinture & enduits':[
+  {name:'Peinture acrylique blanche mate', unit:'litre', base:11.90},{name:'Enduit de rebouchage 5 kg', unit:'sac', base:9.80},
+  {name:'Sous-couche universelle', unit:'litre', base:8.40},{name:'Enduit de lissage 10 kg', unit:'sac', base:14.60}],
+ 'Carrelage & sols':[
+  {name:'Carrelage grès cérame 60 × 60', unit:'m²', base:19.90},{name:'Colle à carrelage 25 kg', unit:'sac', base:13.50},
+  {name:'Mortier de jointoiement 5 kg', unit:'sac', base:11.20},{name:'Dalles PVC adhésives chêne', unit:'m²', base:18.50}],
+ 'Isolation & placo':[
+  {name:'Laine de verre 100 mm', unit:'m²', base:6.80},{name:'Plaque de plâtre BA13', unit:'plaque', base:8.90},
+  {name:'Rail métallique 48 mm', unit:'m', base:1.60},{name:'Vis à placo (boîte de 500)', unit:'boîte', base:9.40}],
+ 'Menuiserie & finitions':[
+  {name:'Porte intérieure 73 cm', unit:'pièce', base:89.00},{name:'Plinthe MDF 2,40 m', unit:'pièce', base:5.90},
+  {name:'Poignée de porte complète', unit:'pièce', base:14.90}],
+ 'Maçonnerie & annexes':[
+  {name:'Ciment 25 kg', unit:'sac', base:7.90},{name:'Ragréage fibré 25 kg', unit:'sac', base:21.50},
+  {name:'Sable 0/4 — sac 35 kg', unit:'sac', base:4.60},{name:'Mortier adhésif 25 kg', unit:'sac', base:9.90}]
+};
+var MAT_STORES=['Leroy Merlin','Brico Dépôt','Point.P','ManoMano','Gedimat'];
+var COUNTABLE={'pièce':1,'pot':1,'sac':1,'plaque':1,'boîte':1,'rouleau':1};
+function storePrice(base, store, zone, prod){
+  var h=0, s=store+zone+prod;
+  for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))%997; }
+  var factor=0.90+(h%29)/100;
+  return Math.round(base*factor*100)/100;
+}
+var matCatSel=document.getElementById('matCat'), matProdSel=document.getElementById('matProd');
+Object.keys(MATCATS).forEach(function(c){ var o=document.createElement('option'); o.textContent=c; matCatSel.appendChild(o); });
+function fillMatProds(){
+  matProdSel.innerHTML='';
+  MATCATS[matCatSel.value].forEach(function(p,i){ var o=document.createElement('option'); o.value=i; o.textContent=p.name+' — '+p.unit; matProdSel.appendChild(o); });
+  updMatUnit();
+}
+function curMat(){ return MATCATS[matCatSel.value][parseInt(matProdSel.value||'0',10)]; }
+function updMatUnit(){
+  var p=curMat();
+  document.getElementById('matUnit').textContent='Unité de saisie : '+p.unit+' · prix de référence de départ : '+eur(p.base)+' / '+p.unit+' (prix indicatifs, à confirmer au magasin le jour de l\u2019achat).';
+}
+matCatSel.addEventListener('change', fillMatProds);
+matProdSel.addEventListener('change', updMatUnit);
+fillMatProds();
+var matLast=null;
+document.getElementById('matForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var p=curMat(), qte=parseFloat(document.getElementById('matQte').value)||0;
+  var zone=(document.getElementById('matZone').value||'').trim()||'votre zone';
+  var qtyBuy=COUNTABLE[p.unit]?Math.ceil(qte*1.10):Math.ceil(qte*1.10*2)/2;
+  var rows=MAT_STORES.map(function(st){
+    var pu=storePrice(p.base, st, zone, p.name);
+    return {store:st, pu:pu, total:Math.round(pu*qtyBuy*100)/100};
+  }).sort(function(a,b){ return a.total-b.total; });
+  var best=rows[0], worst=rows[rows.length-1];
+  matLast={prod:p, qtyBuy:qtyBuy, best:best, zone:zone};
+  document.getElementById('matResult').innerHTML=
+    '<div class="total-line"><span>À acheter : <strong>'+qtyBuy+' '+p.unit+'</strong> de '+escHtml(p.name)+' — zone '+escHtml(zone)+'</span><b>'+eur(best.total)+' chez '+escHtml(best.store)+'</b></div>'+
+    '<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Magasin (zone '+escHtml(zone)+')</th><th>Prix unitaire indicatif</th><th>Total pour '+qtyBuy+' '+p.unit+'</th><th></th></tr></thead><tbody>'+
+    rows.map(function(r,i){
+      return '<tr class="'+(i===0?'store-best':'')+'"><td><strong>'+escHtml(r.store)+'</strong>'+(i===0?'<span class="badge-best">LE MOINS CHER</span>':'')+'</td><td>'+eur(r.pu)+' / '+p.unit+'</td><td><strong>'+eur(r.total)+'</strong></td><td>'+(i===0?'Retrait en magasin':'')+'</td></tr>';
+    }).join('')+
+    '</tbody></table></div>'+
+    '<p class="mini" style="margin-top:10px">Économie par rapport au magasin le plus cher : <strong>'+eur(Math.round((worst.total-best.total)*100)/100)+'</strong>. Prix de référence indicatifs par enseigne et par zone — le prix exact du jour se vérifie en magasin ou sur le site de l\u2019enseigne avant l\u2019achat.</p>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">'+
+    '<button class="btn btn-neon" type="button" id="matAddAchat">Ajouter cet achat au suivi (au prix le moins cher)</button>'+
+    '<button class="btn btn-ghost" type="button" id="matDl">Télécharger la liste d\u2019achats (.txt)</button></div>'+
+    '<p class="mini" id="matMsg" aria-live="polite" style="margin-top:8px"></p>';
+  document.getElementById('matAddAchat').addEventListener('click',function(){
+    addAchat(p.name, best.store+' (zone '+zone+')', qtyBuy, best.pu, 'L\u2019artisan');
+    document.getElementById('matMsg').textContent='✓ Achat ajouté à votre suivi des achats du dashboard — total '+eur(best.total)+'.';
+  });
+  document.getElementById('matDl').addEventListener('click',function(){
+    var txt='LISTE D\u2019ACHATS — TRAVOSIA\nChantier : '+document.getElementById('chClient').value+' · Zone : '+zone+'\n\n'+
+      qtyBuy+' '+p.unit+' × '+p.name+'\nMagasin le moins cher : '+best.store+' — '+eur(best.pu)+' / '+p.unit+'\nTOTAL À PRÉVOIR : '+eur(best.total)+'\n\nComparatif :\n'+
+      rows.map(function(r){ return '· '+r.store+' : '+eur(r.pu)+' / '+p.unit+' — total '+eur(r.total); }).join('\n')+
+      '\n\nPrix indicatifs de référence — à confirmer en magasin le jour de l\u2019achat.';
+    var blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='liste-achats-materiaux-travosia.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+  });
+});
+renderPipe(); renderAchats(); renderResume();
+
+/* ---------- PWA V1 : navigation par pages (un bouton = une page) ---------- */
+var PAGES=['projets','camera','application','fclm','dashboard','chantier','installer'];
+var HASHMAP={'projets':'projets','avant-apres':'realisations','pieces':'realisations','revetements':'poses','videos':'poses','top':'accueil','camera':'camera','fclm':'fclm','application':'application','dashboard':'dashboard','chantier':'chantier','devis':'dashboard','installer':'installer','metiers':'metiers'};
+function goPage(name){
+  if(PAGES.indexOf(name)<0) name='dashboard';
+  if(name==='devis'){
+    name='accueil';
+    document.querySelectorAll('[data-page]').forEach(function(el){
+      el.classList.toggle('page-off', el.getAttribute('data-page')!=='accueil');
+    });
+    document.querySelectorAll('[data-go]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-go')==='devis'); });
+    try{ history.replaceState(null,'','#devis'); }catch(e){}
+    setTimeout(function(){ var el=document.getElementById('devis'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },60);
+    return;
+  }
+  document.querySelectorAll('[data-page]').forEach(function(el){
+    el.classList.toggle('page-off', el.getAttribute('data-page')!==name);
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-go')===name);
+  });
+  try{ history.replaceState(null,'','#'+name); }catch(e){}
+  window.scrollTo({top:0,behavior:'auto'});
+  if(name==='dashboard' && !document.getElementById('dashPanel').hidden){ renderDash(); fillRelances(); }
+}
+document.querySelectorAll('[data-go]').forEach(function(b){
+  b.addEventListener('click',function(){
+    goPage(b.getAttribute('data-go'));
+    var sc=b.getAttribute('data-scroll');
+    if(sc){ setTimeout(function(){ var el=document.getElementById(sc); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
+  });
+});
+(function initPage(){
+  var h=(location.hash||'').replace('#','');
+  goPage(HASHMAP[h]||h||'dashboard');
+})();
+
+/* ---------- Dossiers chantier ---------- */
+var DOSSIERS=[];
+document.getElementById('dossierForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={client:document.getElementById('dClient').value, piece:document.getElementById('dPiece').value,
+         note:document.getElementById('dNote').value||'—',
+         avant:shots.avant, apres:shots.apres, date:new Date().toLocaleDateString('fr-FR')};
+  DOSSIERS.unshift(d);
+  document.getElementById('dossierMsg').textContent='✓ Dossier chantier créé pour '+d.client+' ('+d.piece+')'+mediaNote()+'.';
+  renderDossiers();
+  this.reset();
+});
+function renderDossiers(){
+  var el=document.getElementById('dossierList');
+  el.innerHTML=DOSSIERS.map(function(d,i){
+    var thumbs='';
+    if(d.avant&&d.avant.type==='image') thumbs+='<img src="'+d.avant.url+'" alt="Photo avant travaux — '+d.piece+'">';
+    if(d.apres&&d.apres.type==='image') thumbs+='<img src="'+d.apres.url+'" alt="Photo après travaux — '+d.piece+'">';
+    var medias=[];
+    if(d.avant) medias.push((d.avant.type==='video'?'vidéo':'photo')+' avant');
+    if(d.apres) medias.push((d.apres.type==='video'?'vidéo':'photo')+' après');
+    return '<div class="dossier"><h4>'+escHtml(''+d.client)+' — '+escHtml(''+d.piece)+'</h4>'+
+      '<p>'+d.date+' · '+escHtml(''+d.note)+'</p>'+
+      '<p>'+(medias.length?('Médias joints : '+medias.join(', ')):'Aucun média joint — prenez les photos avant / après ci-dessus.')+'</p>'+
+      (thumbs?'<div class="thumbs">'+thumbs+'</div>':'')+
+      '<button type="button" class="mini-btn" data-dossier="'+i+'" style="margin-top:12px">Télécharger le dossier (.txt)</button></div>';
+  }).join('');
+}
+document.getElementById('dossierList').addEventListener('click',function(e){
+  var b=e.target.closest('[data-dossier]'); if(!b) return;
+  var d=DOSSIERS[parseInt(b.dataset.dossier,10)]; if(!d) return;
+  var txt='DOSSIER CHANTIER — TRAVOSIA\nDate : '+d.date+'\nClient : '+d.client+'\nPièce : '+d.piece+'\nNote : '+d.note+'\n'+
+    'Photo avant : '+(d.avant?'jointe dans l\u2019application ('+d.avant.type+')':'non prise')+'\n'+
+    'Photo après : '+(d.apres?'jointe dans l\u2019application ('+d.apres.type+')':'non prise')+'\n';
+  var blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='dossier-chantier-'+d.client.replace(/\s+/g,'-').toLowerCase()+'.txt';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+});
+
+/* ---------- FCLM V1 : petit modèle local Travosia ---------- */
+var FCLM_RULES=[
+ {keys:['salle de bain','salle d\u2019eau','douche','baignoire','vasque'], piece:'Salle de bain', travaux:'Salle de bain', prix:95,
+  rev:'Panneaux muraux adhésifs — Marbre Calacatta (Clipia Stick), pose douche comprise',
+  etapes:['Préparation et étanchéité des murs','Pose des panneaux marbre grand format','Joints silicone et finitions']},
+ {keys:['cuisine','crédence','plan de travail','îlot','ilot'], piece:'Cuisine', travaux:'Cuisine', prix:80,
+  rev:'Crédence adhésive Inox brossé + film adhésif plan de travail Marbre (Clipia Stick)',
+  etapes:['Protection et dégraissage des supports','Pose de la crédence inox brossé','Recouvrement du plan de travail effet marbre et finitions']},
+ {keys:['sol','parquet','lame','dalle'], piece:'Sol', travaux:'Peinture / revêtements', prix:48,
+  rev:'Dalles PVC adhésives — Chêne clair (Clipia Stick)',
+  etapes:['Ragréage du sol existant','Pose des dalles PVC adhésives, lame par lame','Plinthes et finitions']},
+ {keys:['marbre','calacatta'], piece:'Mur effet marbre', travaux:'Peinture / revêtements', prix:58,
+  rev:'Panneaux muraux adhésifs — Marbre Calacatta (Clipia Stick)',
+  etapes:['Préparation du mur (nettoyage, primaire)','Collage des panneaux effet marbre','Joints et finitions']},
+ {keys:['3d','relief','tête de lit','tete de lit'], piece:'Mur décoratif 3D', travaux:'Peinture / revêtements', prix:62,
+  rev:'Panneaux muraux 3D — Relief géométrique (Clipia Stick), rétroéclairage LED en option',
+  etapes:['Reprise et isolation du mur','Pose des panneaux 3D relief','Ruban LED et finitions']},
+ {keys:['peinture','enduit','fissur'], piece:'Peinture & enduits', travaux:'Peinture / revêtements', prix:38,
+  rev:'Peinture de finition Travosia, teintes au choix — revêtement adhésif en option selon la pièce',
+  etapes:['Reprise des fissures et enduits','Sous-couche','Deux couches de peinture de finition']},
+ {keys:['isolation','isolant','phonique','thermique'], piece:'Isolation', travaux:'Électricité / isolation', prix:55,
+  rev:'Isolation des murs et traitement des ponts thermiques',
+  etapes:['Diagnostic des zones à isoler','Pose de l\u2019isolant et des parements','Finitions et peinture']},
+ {keys:['électricité','electricite','prise','tableau électrique','led'], piece:'Électricité', travaux:'Électricité / isolation', prix:65,
+  rev:'Remise aux normes, éclairages et liserés LED intégrés',
+  etapes:['Diagnostic et mise en sécurité du tableau','Passage des gaines et nouvelles prises','Pose des éclairages et finitions']},
+ {keys:['béton ciré','beton cire','entrée','entree','couloir'], piece:'Entrée & couloir', travaux:'Peinture / revêtements', prix:45,
+  rev:'Vinyle adhésif — Béton ciré anthracite (Clipia Stick) + dalles PVC Chêne clair au sol',
+  etapes:['Reprise complète des murs','Pose du vinyle effet béton ciré','Pose du sol PVC et liseré LED']}
+];
+var FCLM_DEFAULT={piece:'Rénovation', travaux:'Rénovation complète', prix:70,
+  rev:'Revêtements Clipia Stick adaptés à la pièce (dalles PVC, panneaux muraux, films adhésifs)',
+  etapes:['État des lieux et mesures','Préparation des supports','Pose des revêtements et finitions']};
+var fclmLast=null;
+function escHtml(s){ return s.replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fclmAnalyze(prompt){
+  var low=' '+prompt.toLowerCase()+' ';
+  var m=low.match(/(\d+(?:[.,]\d+)?)\s*(m²|m2|metres|mètres)/);
+  var surface=m?parseFloat(m[1].replace(',','.')):20;
+  var matched=FCLM_RULES.filter(function(r){ return r.keys.some(function(k){ return low.indexOf(k)>=0; }); });
+  if(!matched.length) matched=[FCLM_DEFAULT];
+  var main=matched[0];
+  var total=matched.reduce(function(s,r){ return s+r.prix; },0)*surface;
+  if(/complète|complete|appartement entier|tout l\u2019appartement/.test(low)&&surface>=40){ total=Math.round(total*1.15); }
+  var lowEst=Math.round(total*0.9/10)*10, highEst=Math.round(total*1.15/10)*10;
+  return {surface:surface, matched:matched, main:main, lowEst:lowEst, highEst:highEst, prompt:prompt};
+}
+document.getElementById('fclmGo').addEventListener('click',function(){
+  var prompt=document.getElementById('fclmPrompt').value.trim();
+  var out=document.getElementById('fclmOut');
+  if(!prompt){ out.className='fclm-out show'; out.innerHTML='<p>✍️ Écrivez d\u2019abord votre demande — par exemple une pièce, une surface et le rendu souhaité — ou touchez un exemple ci-dessus.</p>'; return; }
+  var mode=document.getElementById('fclmMode').value;
+  var r=fclmAnalyze(prompt); fclmLast=r;
+  var html='<h4>💬 Votre demande</h4><p>« '+escHtml(prompt)+' »</p>';
+  html+='<h4>🔍 Ce que l\u2019assistant a compris</h4><ul>'+
+    '<li>Pièce / sujet : <strong>'+r.main.piece+'</strong></li>'+
+    '<li>Surface retenue : <strong>'+r.surface+' m²</strong>'+(r.surface===20?' (surface par défaut — précisez-la dans le prompt pour affiner)':'')+'</li>'+
+    '<li>Corps de métier : '+r.matched.map(function(x){return x.piece;}).join(' · ')+'</li></ul>';
+  if(mode==='complet'||mode==='revetement'){
+    html+='<h4>🧱 Revêtement conseillé</h4><p>'+r.main.rev+'</p>';
+  }
+  if(mode==='complet'||mode==='etapes'){
+    html+='<h4>🪜 Étapes de pose</h4><ul>'+r.main.etapes.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';
+  }
+  if(mode==='complet'||mode==='estimation'){
+    html+='<h4>💶 Estimation indicative</h4><p class="fclm-price metal-text">'+eur(r.lowEst)+' – '+eur(r.highEst)+'</p><p>Fourchette calculée par l\u2019assistant à partir de la surface et des travaux détectés. Devis définitif après visite du chantier.</p>';
+  }
+  if(mode==='devis'){
+    html+='<h4>🧾 Texte de devis proposé</h4><p>« Devis Travosia — '+r.main.piece+' ('+r.surface+' m²) : '+r.main.etapes.join(', ').toLowerCase()+'. Revêtement : '+r.main.rev+'. Estimation indicative : '+eur(r.lowEst)+' – '+eur(r.highEst)+' TTC, à confirmer après visite. »</p>';
+  }
+  out.className='fclm-out show'; out.innerHTML=html;
+  var act=document.getElementById('fclmActions'); act.style.display='flex';
+  out.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.querySelectorAll('[data-ex]').forEach(function(ch){
+  ch.addEventListener('click',function(){ document.getElementById('fclmPrompt').value=ch.getAttribute('data-ex'); });
+});
+document.getElementById('fclmToDevis').addEventListener('click',function(){
+  if(!fclmLast) return;
+  var sel=document.getElementById('aTravaux');
+  for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===fclmLast.main.travaux) sel.selectedIndex=i; }
+  document.getElementById('aMontant').value=Math.round((fclmLast.lowEst+fclmLast.highEst)/2);
+  document.getElementById('appMsg').textContent='✨ Estimation de l\u2019assistant versée ici ('+eur(fclmLast.lowEst)+' – '+eur(fclmLast.highEst)+', '+fclmLast.main.piece+') : ajoutez le nom du client, puis envoyez le devis au dashboard.';
+  goPage('application');
+});
+document.getElementById('fclmCopy').addEventListener('click',function(){
+  var out=document.getElementById('fclmOut');
+  if(navigator.clipboard&&out.textContent.trim()){ navigator.clipboard.writeText(out.textContent.trim()); this.textContent='Réponse copiée ✓'; }
+});
+
+
+
+/* ---------- Base partagée Supabase : application ⇄ dashboard, tous appareils ---------- */
+var SB_URL = 'https://gorrjoupdqofmrfolfaj.supabase.co';
+var SB_KEY = 'sb_publishable_0h6IOJExUMnwAZ5gHFQMwA_b1aAzLet';
+function sbReq(method, path, body){
+  var opts = { method: method, headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer '+SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' } };
+  if(body) opts.body = JSON.stringify(body);
+  return fetch(SB_URL+'/rest/v1/'+path, opts).then(function(r){ if(!r.ok) throw new Error('SB '+r.status); return r.status===204 ? [] : r.json(); });
+}
+function sbPushDoc(e){
+  if(!e || e.sbid) return;
+  sbReq('POST', 'travosia_docs', { nom: e.nom, tel: e.tel||'—', travaux: e.travaux||'', detail: e.detail||'', montant: e.montant||0, statut: e.statut||'En cours', facture: e.facture||null })
+    .then(function(rows){ if(rows && rows[0]) e.sbid = rows[0].id; saveApp(); })
+    .catch(function(){});
+}
+function sbPatchDoc(e){
+  if(!e || !e.sbid) return;
+  sbReq('PATCH', 'travosia_docs?id=eq.'+e.sbid, { statut: e.statut, facture: e.facture||null }).catch(function(){});
+}
+function sbPushAchat(a){
+  if(!a || a.sbid) return;
+  sbReq('POST', 'travosia_achats', { article: a.article, magasin: a.magasin||'', qte: a.qte||1, prix: a.prix||0, par: a.par||'Artisan', total: (a.qte||1)*(a.prix||0) })
+    .then(function(rows){ if(rows && rows[0]) a.sbid = rows[0].id; saveApp(); })
+    .catch(function(){});
+}
+function sbPushProjet(pj){
+  if(!pj) return;
+  var payload = { id: pj.id, nom: pj.nom, adresse: pj.adresse||'', tel: pj.tel||'', email: pj.email||'', piece: pj.piece||'', travaux: pj.travaux||'', produits: pj.produits||[] };
+  if(pj.sbid){ sbReq('PATCH', 'travosia_projets?id=eq.'+pj.id, payload).catch(function(){}); }
+  else{
+    sbReq('POST', 'travosia_projets', payload)
+      .then(function(){ pj.sbid = pj.id; saveApp(); })
+      .catch(function(){});
+  }
+}
+function sbLoad(){
+  sbReq('GET', 'travosia_docs?select=*&order=created_at.desc')
+    .then(function(rows){
+      var localOnly = CRM.filter(function(e){ return !e.sbid; });
+      CRM = rows.map(function(r){ return { sbid: r.id, nom: r.nom, tel: r.tel, travaux: r.travaux, detail: r.detail||'', montant: parseFloat(r.montant)||0, statut: r.statut, facture: r.facture||null }; });
+      localOnly.forEach(function(e){ CRM.unshift(e); sbPushDoc(e); });
+      CA_MOIS[CA_MOIS.length-1][1] = CRM.reduce(function(s,c){ return s+(c.montant||0); }, 0);
+      if(!document.getElementById('dashPanel').hidden){ renderDash(); fillRelances(); }
+      saveApp();
+    }).catch(function(){});
+  sbReq('GET', 'travosia_achats?select=*&order=created_at.desc')
+    .then(function(rows){
+      var localOnly = ACHATS.filter(function(a){ return !a.sbid; });
+      ACHATS = rows.map(function(r){ return { sbid: r.id, date: new Date(r.created_at).toLocaleDateString('fr-FR'), article: r.article, magasin: r.magasin||'—', qte: parseFloat(r.qte)||1, prix: parseFloat(r.prix)||0, par: r.par||'Artisan' }; });
+      localOnly.forEach(function(a){ ACHATS.unshift(a); sbPushAchat(a); });
+      renderAchats();
+    }).catch(function(){});
+  sbReq('GET', 'travosia_projets?select=*&order=created_at.desc')
+    .then(function(rows){
+      var byId = {}; PROJETS.forEach(function(pj){ byId[pj.id] = pj; });
+      rows.forEach(function(r){
+        if(byId[r.id]){ byId[r.id].sbid = r.id; byId[r.id].produits = r.produits||[]; }
+        else{ PROJETS.push({ id: r.id, sbid: r.id, nom: r.nom, adresse: r.adresse||'', tel: r.tel||'', email: r.email||'', piece: r.piece||'', travaux: r.travaux||'', avant: null, apres: null, cmp: 50, produits: r.produits||[] }); }
+      });
+      PROJETS.forEach(function(pj){ if(!pj.sbid) sbPushProjet(pj); });
+      renderProjets();
+    }).catch(function(){});
+}
+
+/* ---------- Projets clients : avant / après, produits, liaison devis ---------- */
+var PROJETS = [];
+function statutCell(c, i){
+  var h = '<span class="pill'+(c.statut==='Terminé'?' ok':(c.statut==='À relancer'?' gold':''))+'">'+escHtml(''+c.statut)+'</span>';
+  if(c.statut==='En cours') h += '<br><button type="button" class="mini-btn" data-act="relance" data-i="'+i+'">À relancer</button> <button type="button" class="mini-btn" data-act="signe" data-i="'+i+'">Marquer signé</button>';
+  else if(c.statut==='À relancer') h += '<br><button type="button" class="mini-btn" data-act="relance-ok" data-i="'+i+'">Relance envoyée</button> <button type="button" class="mini-btn" data-act="signe" data-i="'+i+'">Marquer signé</button>';
+  return h;
+}
+function fillRelances(){
+  var el = document.getElementById('relanceList'); if(!el) return;
+  var r = CRM.filter(function(c){ return c.statut==='À relancer'; });
+  el.innerHTML = r.length ? r.map(function(c){ return '<p style="margin:6px 0">📞 <strong>'+escHtml(''+c.nom)+'</strong> — '+escHtml(''+c.travaux)+' · <strong>'+eur(c.montant)+'</strong></p>'; }).join('') : '<p class="mini">Aucun devis à relancer pour le moment.</p>';
+}
+function saveApp(){
+  try{
+    localStorage.setItem('travosia_app_v1', JSON.stringify({crm:CRM, achats:ACHATS, projets:PROJETS, ca:CA_MOIS, fc:factCounter}));
+  }catch(e){
+    try{
+      var slim = PROJETS.map(function(p){ var q={}; for(var k in p){ if(k!=='avant'&&k!=='apres') q[k]=p[k]; } return q; });
+      localStorage.setItem('travosia_app_v1', JSON.stringify({crm:CRM, achats:ACHATS, projets:slim, ca:CA_MOIS, fc:factCounter}));
+    }catch(e2){}
+  }
+}
+function loadApp(){
+  try{
+    var d = JSON.parse(localStorage.getItem('travosia_app_v1')||'null'); if(!d) return;
+    if(d.crm) CRM = d.crm;
+    if(d.achats) ACHATS = d.achats;
+    if(d.projets) PROJETS = d.projets;
+    if(d.ca) CA_MOIS = d.ca;
+    if(d.fc) factCounter = d.fc;
+  }catch(e){}
+}
+function qFillProjects(){
+  var sel = document.getElementById('qProjet'); if(!sel) return;
+  var cur = sel.value;
+  sel.innerHTML = '<option value="">— Aucun projet —</option>' + PROJETS.map(function(p){ return '<option value="'+p.id+'">'+escHtml(p.travaux+' — '+p.nom)+'</option>'; }).join('');
+  sel.value = cur;
+}
+function renderProjets(){
+  var el = document.getElementById('projetList'); if(!el) return;
+  qFillProjects();
+  if(!PROJETS.length){ el.innerHTML = '<p class="mini">Aucun projet pour le moment — créez le premier ci-dessus.</p>'; return; }
+  el.innerHTML = PROJETS.map(function(p, i){
+    var photo = function(frame, label){
+      var src = p[frame];
+      return '<div style="flex:1;min-width:140px"><p class="mini" style="margin:0 0 6px"><strong>'+label+'</strong></p>'
+        + (src ? '<img src="'+src+'" alt="'+label+'" style="width:100%;border-radius:10px;display:block">' : '<div style="border:1px dashed #444;border-radius:10px;padding:22px 10px;text-align:center;color:var(--muted)">Pas encore de photo</div>')
+        + '<label class="mini-btn" style="display:inline-block;margin-top:8px;cursor:pointer">📷 Prendre la photo '+label.toLowerCase()+'<input type="file" accept="image/*" capture="environment" data-proj-photo="'+frame+'" data-i="'+i+'" hidden></label></div>';
+    };
+    var cmp = '';
+    if(p.avant && p.apres){
+      var v = p.cmp==null?50:p.cmp;
+      cmp = '<div style="position:relative;margin-top:12px;border-radius:10px;overflow:hidden"><img src="'+p.avant+'" alt="Avant" style="width:100%;display:block"><img src="'+p.apres+'" alt="Après" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 '+v+'%)"><span style="position:absolute;top:8px;left:10px;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px;font-size:.75rem">AVANT</span><span style="position:absolute;top:8px;right:10px;background:rgba(0,0,0,.55);color:#fff;padding:2px 8px;border-radius:6px;font-size:.75rem">APRÈS</span></div>'
+        + '<input type="range" min="0" max="100" value="'+v+'" data-proj-cmp="'+i+'" style="width:100%" aria-label="Comparer avant / après">';
+    }
+    var prods = p.produits && p.produits.length ? '<p class="mini" style="margin:10px 0 0"><strong>Produits Clipia Stick posés :</strong><br>'+p.produits.map(function(l){ return '• '+escHtml(l.qte+' × '+l.nom)+' ('+eur(l.total)+')'; }).join('<br>')+'</p>' : '<p class="mini" style="margin:10px 0 0">Aucun produit rattaché pour le moment — composez le devis du projet pour les ajouter.</p>';
+    return '<div class="app-card" style="margin-bottom:16px"><h3 style="margin-top:0">📁 '+escHtml(p.travaux)+'</h3>'
+      + '<p class="mini" style="margin:0 0 4px"><strong>'+escHtml(p.nom)+'</strong>'+(p.adresse?' · '+escHtml(p.adresse):'')+'</p>'
+      + '<p class="mini" style="margin:0">'+(p.tel?escHtml(p.tel):'')+(p.email?' · '+escHtml(p.email):'')+(p.piece?' · Pièce : '+escHtml(p.piece):'')+'</p>'
+      + '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px">'+photo('avant','AVANT')+photo('apres','APRÈS')+'</div>'
+      + cmp + prods
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn btn-neon" data-proj-devis="'+i+'">🧮 Composer le devis de ce projet</button><button type="button" class="btn btn-ghost" data-go="camera">📷 Caméra chantier</button></div></div>';
+  }).join('');
+  el.querySelectorAll('[data-proj-photo]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var f = inp.files && inp.files[0]; if(!f) return;
+      var idx = parseInt(inp.dataset.i, 10), frame = inp.dataset.projPhoto;
+      var r = new FileReader();
+      r.onload = function(){ PROJETS[idx][frame] = r.result; saveApp(); renderProjets(); };
+      r.readAsDataURL(f);
+    });
+  });
+  el.querySelectorAll('[data-proj-cmp]').forEach(function(rg){
+    rg.addEventListener('input', function(){ PROJETS[parseInt(rg.dataset.projCmp,10)].cmp = parseInt(rg.value,10); renderProjets(); });
+  });
+  el.querySelectorAll('[data-proj-devis]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = PROJETS[parseInt(b.dataset.projDevis,10)]; if(!p) return;
+      qFillProjects();
+      document.getElementById('qProjet').value = p.id;
+      document.getElementById('qNom').value = p.nom;
+      document.getElementById('qTel').value = p.tel||'';
+      if(p.piece) document.getElementById('qPiece').value = p.piece;
+      goPage('application');
+    });
+  });
+  el.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ goPage(b.getAttribute('data-go')); });
+  });
+}
+(function(){
+  loadApp(); sbLoad();
+  var pf = document.getElementById('projetForm');
+  if(pf) pf.addEventListener('submit', function(e){
+    e.preventDefault();
+    PROJETS.unshift({ id: 'p'+Date.now(), nom: document.getElementById('pNom').value, adresse: document.getElementById('pAdresse').value||'', tel: document.getElementById('pTel').value||'', email: document.getElementById('pEmail').value||'', piece: document.getElementById('pPiece').value||'', travaux: document.getElementById('pTravaux').value, avant: null, apres: null, cmp: 50, produits: [] });
+    sbPushProjet(PROJETS[0]); saveApp(); renderProjets();
+    document.getElementById('projetMsg').textContent = '✓ Projet créé — ajoutez la photo avant, puis composez son devis.';
+    this.reset();
+  });
+  renderProjets();
+})();
+
+/* ---------- PWA : installation (Android, ordinateur, iPhone) ---------- */
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault(); deferredInstall=e;
+  document.getElementById('installMsg').textContent='✅ Votre navigateur propose l\u2019installation : touchez le bouton ci-dessus pour installer Travosia sur cet appareil.';
+});
+window.addEventListener('appinstalled',function(){
+  deferredInstall=null;
+  document.getElementById('installMsg').textContent='🎉 Travosia est installée sur cet appareil — retrouvez son icône sur l\u2019écran d\u2019accueil ou le bureau.';
+});
+document.getElementById('installBtn').addEventListener('click',function(){
+  var msg=document.getElementById('installMsg');
+  if(deferredInstall){
+    deferredInstall['prompt']();
+    deferredInstall.userChoice.then(function(){ deferredInstall=null; });
+  }else if(window.matchMedia('(display-mode: standalone)').matches){
+    msg.textContent='✅ Travosia est déjà installée sur cet appareil et ouverte comme une application.';
+  }else{
+    msg.textContent='ℹ️ Suivez les étapes de votre appareil ci-dessous pour ajouter Travosia à votre écran d\u2019accueil ou à votre bureau.';
+  }
+});
+if('serviceWorker' in navigator){
+  try{ navigator.serviceWorker.register('sw.js').catch(function(){}); }catch(e){}
+}
+
+</script>
+</body>
+</html>

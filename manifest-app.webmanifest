@@ -1,0 +1,30 @@
+{
+  "background_color": "#0B0C0F",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "description": "Application Travosia V1 : caméra chantier avant / après, assistant FCLM, devis, factures et dashboard CRM pour artisan en rénovation.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "fr",
+  "name": "Travosia — Application artisan",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "short_name": "Travosia Pro",
+  "start_url": "./app.html",
+  "theme_color": "#14161A"
+}
