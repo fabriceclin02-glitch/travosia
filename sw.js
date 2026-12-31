@@ -1,8 +1,10 @@
 /* Travosia PWA V1 — service worker : cache des visuels pour un chargement rapide. */
-var CACHE = 'travosia-v2';
+var CACHE = 'travosia-v3';
 var ASSETS = [
   "./",
   "index.html",
+  "app.html",
+  "manifest-app.webmanifest",
   "manifest.webmanifest",
   "icon-192.png",
   "icon-512.png",
